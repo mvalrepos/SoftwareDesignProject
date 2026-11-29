@@ -135,18 +135,8 @@ while game
                 % create the same sprites but with different numbers associated with them to differentiate based on that
                 % use some other method (probably more complex) like identifying what's in the foreground
 
-                % simple top to bottom fade
-                for i = (1:height(titleForeground))
-                    titleBackground(i,:) = spr_fade2;
-                    if (i <= height(titleForeground) && ((i-1) ~= 0))
-                        titleForeground(i-1,:) = spr_fade3;
-                    end
-                    drawScene(game_scene, titleBackground, titleForeground);
-                    pause( (0.75) - (sind(4 * i)) );
-                end
-                titleForeground(:,:) = spr_fade3;
-                drawScene(game_scene, titleBackground, titleForeground);
-                pause(0.25)
+                % screen fade transition
+                [titleBackground, titleForeground] = f_fadeOut(game_scene, titleBackground, titleForeground, 1.0);
 
                 % change scenes
                 titleScene = false;
@@ -185,17 +175,12 @@ while game
             old_row = player_row;
             old_col = player_col;
             if (key ~= "e")
-                [row, col, game] = f_playerMovement(key,player_row,player_col);
+                [row, col, game] = f_playerMovement(key,player_row,player_col,background1);
             elseif (player_col == goal_col && player_row == goal_row)
-                foreground1(:,:) = spr_fade1;
-                drawScene(game_scene, background1, foreground1);
-                pause(0.5);
-                foreground1(:,:) = spr_fade2;
-                drawScene(game_scene, background1, foreground1);
-                pause(0.45);
-                foreground1(:,:) = spr_fade3;
-                drawScene(game_scene, background1, foreground1);
-                pause(0.25);
+
+                % screen transition fade
+                f_fadeOut(game_scene, background1, foreground1, 1.0);
+
                 scene1 = true;
                 [pickedUp, itemPickedUp, spriteOfPickedUp] = f_generateDetailScreen(menuTemplate, spr_Apple, 'Apple');
                 foreground1(:,:) = spr_blank;
