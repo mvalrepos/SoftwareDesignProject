@@ -158,7 +158,7 @@ currentLevel = 1;
 levelsPerGame = 5;
 
 % DEBUG MODE: set to true to print one valid cart for each generated level in the command window (for testing)
-debugMode = true;
+debugMode = false;
 
 while game
     if titleScene
@@ -237,7 +237,7 @@ while game
         end
         disp("Cart limit: " + maxCartItems + " items")
         % testing helper: print one cart that beats this level
-        if debugMode
+        if debugMode == true
             solutionNames = string({foodData(customer.solution).name});
             disp("[debug] one valid cart: " + strjoin(solutionNames,", "))
         end
@@ -251,7 +251,7 @@ while game
         background1 = f_addWordToMatrix('Press E to Start', background1, length(background1), startingRowForTitleText, startingColForTitleText);
         foreground1 = spr_blank * ones(size(background1));
 
-        % invisible map of which tile holds which food ID (0 = no food there)
+        % invisible map of which tile holds which food ID (0 = no food there, starts with all zeros)
         foodMatrix = zeros(size(background1));
         % shelves: foods 1-8 on row 4, foods 9-15 on row 6, every other column starting at column 3
         for i = 1:numel(foodData)
@@ -307,7 +307,7 @@ while game
                         % add to the cart, but skip it if it's already in there (toggle would remove it)
                         if ~any(cart.items == foodID)
                             if numel(cart.items) < maxCartItems
-                                cart = f_toggleItemInCart(cart,foodID,foodData);
+                                cart = f_toggleItemInCart(cart,foodID);
                                 % show what's in the cart now
                                 disp("cart (" + numel(cart.items) + "/" + maxCartItems + "): " + strjoin(string({foodData(cart.items).name}),", "))
                             else
