@@ -17,10 +17,6 @@ function [customer] = f_generateLevel(foodData)
 %                  maxCartItems - how many items the player can carry
 %                  solution     - food IDs of one valid cart (for testing)
 
-% TWEAKABLE
-% chance that a level has a diet rule / an avoid rule
-
-
 % cart limit with no unique rules (each unique rule will add 1)
 baseCartLimit = 3;
 
@@ -30,7 +26,7 @@ allDiets = ["vegan" "vegetarian" "pescatarian" "halal" "kosher" "glutenfree" "da
 
 % start with every food allowed
 eligible = 1:numel(foodData);
-chanceDiet = 0.6;
+chanceDiet = 0.5;
 
 % roll for a diet rule
 diet = strings(0);
@@ -43,19 +39,17 @@ end
 
 % possible nutrient to avoid (fat, sugar,  carbs)
 avoidable = ["sugar" "fat" "carbs"];
-
-% chance for this
 chanceAvoid = 0.4;
 
 avoid = strings(0);
-if rand < chanceAvoid
+if rand < chanceAvoid % rand always returns a number between 0 and 1
     % pick a random nutrient to avoid
     avoid = avoidable(randi(numel(avoidable)));
-    % drop every food that contains that nutrient
+    % drop every food that contains that nutrient in this temp list
     eligible = eligible(arrayfun(@(k) ~any(foodData(k).nutrients == avoid),eligible));
 end
 
-% cart limit: 3 with no unique rules, +1 for each unique rule (diet or avoid)
+% cart limit: 3 with no unique rules, +1 for each unique rule
 uniqueCount = numel(diet) + numel(avoid);
 maxCartItems = baseCartLimit + uniqueCount;
 
@@ -70,6 +64,6 @@ covered = unique([foodData(solution).nutrients]);
 numNeeds = min(randi([2 3]),numel(covered));
 needs = covered(randperm(numel(covered),numNeeds));
 
-% package everything into the customer struct
+% customer struct for easy access to level request and solution
 customer = struct('needs',needs,'avoid',avoid,'diets',diet,'maxCartItems',maxCartItems,'solution',solution);
 end
