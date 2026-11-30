@@ -212,8 +212,8 @@ while game
         player_row = 8;
         player_col = 16;
 
-        % reset the cart for this level (items holds food IDs, totalCost is the running price)
-        cart = struct('items',[],'totalCost',0);
+        % reset the cart for this level (items holds food IDs)
+        cart = struct('items',[]);
         % start the player facing down (1 = up, 2 = right, 3 = down, 4 = left)
         facingDirection = 3;
         % clear the inventory display list for the new level
