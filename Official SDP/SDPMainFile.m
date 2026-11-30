@@ -132,6 +132,9 @@ world = [TL_Wall TM_Wall TM_Wall TM_Wall TM_Wall TM_Wall TM_Wall TM_Wall TM_Wall
     LM_Wall spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank RM_Wall;
     LM_Wall spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank RM_Wall;
     BL_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BR_Wall;
+    LM_Wall spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank RM_Wall;
+    LM_Wall spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank RM_Wall;
+    BL_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BR_Wall;
     ];
 
 % different sized matrix but practically the same as world, meant to be used for display menus when pickup/interact
@@ -163,7 +166,7 @@ debugMode = true;
 while game
     if titleScene
         % all title scene stuff initialized
-        titleBackground = world;
+        titleBackground = menuTemplate;
         titleForeground = spr_blank * ones(size(titleBackground));
 
         startOfTitleTextRow = 3;
@@ -251,6 +254,11 @@ while game
         background1 = f_addWordToMatrix('Press E to Start', background1, length(background1), startingRowForTitleText, startingColForTitleText);
         foreground1 = spr_blank * ones(size(background1));
 
+        % create the inventory to be empty initially
+        startingRowForInventory = 12;
+        startingColForInventory = 2;
+        [background1, foreground1] = f_updateInventory(spr_blank, maxCartItems, background1, foreground1, startingRowForInventory, startingColForInventory, inventorySpace, true);
+
         % invisible map of which tile holds which food ID (0 = no food there)
         foodMatrix = zeros(size(background1));
         % shelves: foods 1-8 on row 4, foods 9-15 on row 6, every other column starting at column 3
@@ -270,8 +278,8 @@ while game
 
         % draw the player using the sprite for the direction they're facing
         foreground1(player_row,player_col) = playerSprites(facingDirection);
-
         drawScene(game_scene, background1, foreground1);
+
         while scene1 && ~levelComplete
             key = getKeyboardInput(game_scene);
             old_row = player_row;
@@ -298,18 +306,19 @@ while game
                     f_fadeOut(game_scene, background1, foreground1, 1.0);
 
                     [pickedUp, itemPickedUp, spriteOfPickedUp] = f_generateDetailScreen(menuTemplate, foodData(foodID).sprite, foodData(foodID).name, foodData(foodID).nutrients);
-                    foreground1(:,:) = spr_blank;
                     if pickedUp
                         disp("yes you picked up the " + itemPickedUp)
                         % keep the sprite around for drawing an inventory bar later
                         currentInventory(1,inventorySpace) = spriteOfPickedUp;
-                        inventorySpace = inventorySpace + 1;
                         % add to the cart, but skip it if it's already in there (toggle would remove it)
                         if ~any(cart.items == foodID)
                             if numel(cart.items) < maxCartItems
                                 cart = f_toggleItemInCart(cart,foodID,foodData);
                                 % show what's in the cart now
                                 disp("cart (" + numel(cart.items) + "/" + maxCartItems + "): " + strjoin(string({foodData(cart.items).name}),", "))
+                                % redraw inventory to correlate with what is picked up
+                                [background1, foreground1] = f_updateInventory(foodData(foodID).sprite, maxCartItems, background1, foreground1, startingRowForInventory, startingColForInventory, inventorySpace, false);
+                                inventorySpace = inventorySpace + 1;
                             else
                                 % cart is full
                                 disp("your cart is full")
@@ -331,6 +340,7 @@ while game
                     disp("Order accepted!")
                     levelComplete = true;
                     currentLevel = currentLevel + 1;
+                    [background1, foreground1] = f_updateInventory(spr_blank, maxCartItems, background1, foreground1, startingRowForInventory, startingColForInventory, inventorySpace, true);
                     % after the last level, go back to the title screen
                     if currentLevel > levelsPerGame
                         disp("You beat every level!")
