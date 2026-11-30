@@ -1,5 +1,6 @@
 function [targetRow,targetCol] = f_getFacingTile(playerRow,playerCol,facingDirection)
-%F_GETFACINGTILE Get the tile directly in front of the player.
+% Gabe
+% F_GETFACINGTILE Get the tile directly in front of the player.
 %   Directions: 1 = up, 2 = right, 3 = down, 4 = left
 %
 %   Inputs:

@@ -7,8 +7,7 @@ function [outputMatrix] = f_appendWordToMatrix(inputMatrix,inputWordMatrix,start
 workingMatrix = inputMatrix;
 % matrix of word we input
 wordMatrix = inputWordMatrix;
-% matrix we output at end
-outputMatrix = [];
+
 % column index starting at the according column based on input
 columnIndex = startingCol;
 % row index starting at the according row based on input
@@ -36,6 +35,5 @@ for i = 1:height(wordMatrix)
     rowIndex = rowIndex + 1;
     columnIndex = startingCol;
 end
-% no need to change anything here just output the working matrix when its finished
 outputMatrix = workingMatrix;
 end

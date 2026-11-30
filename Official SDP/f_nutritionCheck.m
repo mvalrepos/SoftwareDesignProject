@@ -1,12 +1,13 @@
 function [passed,problems,covered] = f_nutritionCheck(cart,customer,foodData)
-%F_NUTRITIONCHECK Check whether the cart meets a customer's needs and diet rules.
+% Gabe
+% F_NUTRITIONCHECK Check whether the cart meets a customer's needs and diet rules.
 %
 %   Inputs:
-%     cart     - cart struct with fields items (vector of food IDs) and totalCost
-%     customer - struct with three string arrays:
-%                  customer.needs - nutrients the cart must cover (e.g. ["protein" "fiber"])
-%                  customer.avoid - nutrients the cart must NOT contain (e.g. "sugar")
-%                  customer.diets - diets every cart item must be compatible with (e.g. "vegan")
+%     cart:     cart struct with fields items (vector of food IDs) and totalCost
+%     customer: struct with three string arrays:
+%                  customer.needs = nutrients the cart must cover (e.g. ["protein" "fiber"])
+%                  customer.avoid = nutrients the cart must NOT contain (e.g. "sugar")
+%                  customer.diets = diets every cart item must be compatible with (e.g. "vegan")
 %     foodData - struct array of food info, indexed by foodID
 %                (needs .name, .nutrients, and .diets)
 %
