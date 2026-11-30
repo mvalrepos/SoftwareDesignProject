@@ -17,19 +17,20 @@ function [customer] = f_generateLevel(foodData)
 %                  maxCartItems - how many items the player can carry
 %                  solution     - food IDs of one valid cart (for testing)
 
-% ----- settings you can tweak -----
+% TWEAKABLE
 % chance that a level has a diet rule / an avoid rule
-chanceDiet = 0.6;
-chanceAvoid = 0.4;
-% cart limit with no unique rules (each unique rule adds 1)
+
+
+% cart limit with no unique rules (each unique rule will add 1)
 baseCartLimit = 3;
+
 % every diet a level can use (must match the tags in foodData)
 allDiets = ["vegan" "vegetarian" "pescatarian" "halal" "kosher" "glutenfree" "dairyfree"];
-% nutrients a customer can ask you to avoid
-avoidable = ["sugar" "fat" "carbs"];
+
 
 % start with every food allowed
 eligible = 1:numel(foodData);
+chanceDiet = 0.6;
 
 % roll for a diet rule
 diet = strings(0);
@@ -40,7 +41,12 @@ if rand < chanceDiet
     eligible = eligible(arrayfun(@(k) any(foodData(k).diets == diet),eligible));
 end
 
-% roll for an avoid rule
+% possible nutrient to avoid (fat, sugar,  carbs)
+avoidable = ["sugar" "fat" "carbs"];
+
+% chance for this
+chanceAvoid = 0.4;
+
 avoid = strings(0);
 if rand < chanceAvoid
     % pick a random nutrient to avoid

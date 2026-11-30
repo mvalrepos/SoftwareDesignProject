@@ -16,12 +16,8 @@ itemIndex = find(cart.items == foodID,1);
 if ~isempty(itemIndex)
     % item is already in the cart, so take it out of the list
     cart.items(itemIndex) = [];
-    % subtract its price (round to 2 decimals so cents don't drift)
-    cart.totalCost = round(cart.totalCost - foodData(foodID).price,2);
 else
     % item is not in the cart, so add it to the end of the list
     cart.items(end+1) = foodID;
-    % add its price to the running total
-    cart.totalCost = round(cart.totalCost + foodData(foodID).price,2);
 end
 end

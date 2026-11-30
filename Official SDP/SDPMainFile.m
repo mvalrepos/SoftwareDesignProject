@@ -99,21 +99,21 @@ plantDiets = ["vegan" "vegetarian" "pescatarian" "halal" "kosher" "glutenfree" "
 % sprite = what the food looks like on the shelf and on the detail screen
 % nutrients = the 1-3 nutritional impacts the food has
 % diets = every diet the food is compatible with (a customer on that diet can only take foods with the tag)
-foodData(1)  = struct('name','Apple',    'sprite',spr_Apple,   'price',1.00,'nutrients',["fiber" "vitaminC"],       'diets',plantDiets);
-foodData(2)  = struct('name','Banana',   'sprite',spr_Banana,  'price',0.75,'nutrients',["potassium" "carbs"],      'diets',plantDiets);
-foodData(3)  = struct('name','Broccoli', 'sprite',spr_Broccoli,'price',2.00,'nutrients',["vitaminC" "fiber"],       'diets',plantDiets);
-foodData(4)  = struct('name','Rice',     'sprite',spr_Rice,    'price',1.50,'nutrients',"carbs",                    'diets',plantDiets);
-foodData(5)  = struct('name','Beans',    'sprite',spr_Beans,   'price',1.75,'nutrients',["protein" "fiber" "iron"], 'diets',plantDiets);
-foodData(6)  = struct('name','Chicken',  'sprite',spr_Chicken, 'price',5.50,'nutrients',"protein",                  'diets',["halal" "kosher" "glutenfree" "dairyfree"]);
-foodData(7)  = struct('name','Salmon',   'sprite',spr_Salmon,  'price',7.00,'nutrients',["protein" "omega3"],       'diets',["pescatarian" "halal" "kosher" "glutenfree" "dairyfree"]); % problem displaying 3 in omega3...
-foodData(8)  = struct('name','Bacon',    'sprite',spr_Bacon,   'price',4.00,'nutrients',["protein" "fat"],          'diets',["glutenfree" "dairyfree"]);
-foodData(9)  = struct('name','Eggs',     'sprite',spr_Eggs,    'price',2.50,'nutrients',["protein" "vitaminD"],     'diets',["vegetarian" "pescatarian" "halal" "kosher" "glutenfree" "dairyfree"]);
-foodData(10) = struct('name','Cheese',   'sprite',spr_Cheese,  'price',3.50,'nutrients',["calcium" "protein"],      'diets',["vegetarian" "pescatarian" "halal" "kosher" "glutenfree"]);
-foodData(11) = struct('name','Milk',     'sprite',spr_Milk,    'price',3.00,'nutrients',["calcium" "vitaminD"],     'diets',["vegetarian" "pescatarian" "halal" "kosher" "glutenfree"]);
-foodData(12) = struct('name','OJ',       'sprite',spr_OJ,      'price',2.50,'nutrients',["vitaminC" "sugar"],       'diets',plantDiets);
-foodData(13) = struct('name','Soy Milk', 'sprite',spr_SoyMilk, 'price',3.25,'nutrients',["protein" "calcium"],      'diets',plantDiets);
-foodData(14) = struct('name','Bread',    'sprite',spr_Bread,   'price',2.00,'nutrients',["carbs" "fiber"],          'diets',plantDiets(plantDiets ~= "glutenfree"));
-foodData(15) = struct('name','Donut',    'sprite',spr_Donut,   'price',1.25,'nutrients',["sugar" "carbs" "fat"],    'diets',["vegetarian" "pescatarian" "halal" "kosher"]);
+foodData(1)  = struct('name','Apple',    'sprite',spr_Apple,   'nutrients',["fiber" "vitaminC"],       'diets',plantDiets);
+foodData(2)  = struct('name','Banana',   'sprite',spr_Banana,  'nutrients',["potassium" "carbs"],      'diets',plantDiets);
+foodData(3)  = struct('name','Broccoli', 'sprite',spr_Broccoli,'nutrients',["vitaminC" "fiber"],       'diets',plantDiets);
+foodData(4)  = struct('name','Rice',     'sprite',spr_Rice,    'nutrients',"carbs",                    'diets',plantDiets);
+foodData(5)  = struct('name','Beans',    'sprite',spr_Beans,   'nutrients',["protein" "fiber" "iron"], 'diets',plantDiets);
+foodData(6)  = struct('name','Chicken',  'sprite',spr_Chicken, 'nutrients',"protein",                  'diets',["halal" "kosher" "glutenfree" "dairyfree"]);
+foodData(7)  = struct('name','Salmon',   'sprite',spr_Salmon,  'nutrients',["protein" "omega3"],       'diets',["pescatarian" "halal" "kosher" "glutenfree" "dairyfree"]); % problem displaying 3 in omega3...
+foodData(8)  = struct('name','Bacon',    'sprite',spr_Bacon,   'nutrients',["protein" "fat"],          'diets',["glutenfree" "dairyfree"]);
+foodData(9)  = struct('name','Eggs',     'sprite',spr_Eggs,    'nutrients',["protein" "vitaminD"],     'diets',["vegetarian" "pescatarian" "halal" "kosher" "glutenfree" "dairyfree"]);
+foodData(10) = struct('name','Cheese',   'sprite',spr_Cheese,  'nutrients',["calcium" "protein"],      'diets',["vegetarian" "pescatarian" "halal" "kosher" "glutenfree"]);
+foodData(11) = struct('name','Milk',     'sprite',spr_Milk,    'nutrients',["calcium" "vitaminD"],     'diets',["vegetarian" "pescatarian" "halal" "kosher" "glutenfree"]);
+foodData(12) = struct('name','OJ',       'sprite',spr_OJ,      'nutrients',["vitaminC" "sugar"],       'diets',plantDiets);
+foodData(13) = struct('name','Soy Milk', 'sprite',spr_SoyMilk, 'nutrients',["protein" "calcium"],      'diets',plantDiets);
+foodData(14) = struct('name','Bread',    'sprite',spr_Bread,   'nutrients',["carbs" "fiber"],          'diets',plantDiets(plantDiets ~= "glutenfree"));
+foodData(15) = struct('name','Donut',    'sprite',spr_Donut,   'nutrients',["sugar" "carbs" "fat"],    'diets',["vegetarian" "pescatarian" "halal" "kosher"]);
 
 % player sprites in the order [up right down left] (matches facingDirection 1 to 4)
 playerSprites = [spr_playerUp spr_playerRight spr_playerDown spr_playerLeft];
