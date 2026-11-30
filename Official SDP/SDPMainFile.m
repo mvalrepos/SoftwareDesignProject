@@ -342,7 +342,7 @@ while game
                     disp(problems)
                 end
 
-            else % a catch all in case something funky happens for testing purposes
+            else % in case something funky happens for testing purposes
                 disp("dude what")
                 disp(key)
             end
