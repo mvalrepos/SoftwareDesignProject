@@ -1,6 +1,10 @@
 function [background, foreground] = f_fadeOut(game_scene, background, foreground, totalTime)
+% Gabe
 % top-to-bottom wipe that speeds up as it goes
 % always uses the same fade sprites as the main file
+% 
+% Inputs:
+% game_scene
 
 spr_fade2 = 856;   % same value as spr_fade2 in the main file
 spr_fade3 = 888;   % same value as spr_fade3 in the main file

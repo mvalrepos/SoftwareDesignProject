@@ -1,5 +1,6 @@
 function [outputPlayerRow,outputPlayerCol,gameState] = f_playerMovement(keyInput,inputPlayerRow,inputPlayerCol,backgroundMatrix)
-% move the player one tile based on a key press, with wall collision.
+% move the player one tile based on a key press
+% with added wall collision.
 
 % Takes the key the player just pressed and returns the player's new grid
 % position. W/A/S/D move the player up/left/down/right by one tile, but the
@@ -8,17 +9,17 @@ function [outputPlayerRow,outputPlayerCol,gameState] = f_playerMovement(keyInput
 % other key leaves the position unchanged.
 %
 % Inputs:
-%   keyInput         - key name from getKeyboardInput (e.g. 'w', 'a', 's', 'd', 'escape')
+%   keyInput         - 'w', 'a', 's', 'd', 'escape')
 %   inputPlayerRow   - the player's current row in the scene matrix
 %   inputPlayerCol   - the player's current column in the scene matrix
-%   backgroundMatrix - the scene's background sprite matrix (walls, goal, text, etc.)
+%   backgroundMatrix - the scene's background sprite matrix (walls, floors...)
 %
 % Outputs:
 %   outputPlayerRow  - the player's row after the move (unchanged if blocked or no move)
 %   outputPlayerCol  - the player's column after the move (unchanged if blocked or no move)
 %   gameState        - true to keep the game running, false if Escape was pressed
 
-% sprite numbers that block movement (hardcoded; same as the main script)
+% sprite numbers that block movement (hardcoded same as the main script)
 wallSprites = [625 626 627 ...   % TL_Wall TM_Wall TR_Wall
                657 658 659 ...   % LM_Wall MM_Wall RM_Wall
                689 690 691];     % BL_Wall BM_Wall BR_Wall

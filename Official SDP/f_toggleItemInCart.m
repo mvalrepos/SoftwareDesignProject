@@ -1,5 +1,6 @@
 function [cart] = f_toggleItemInCart(cart,foodID,foodData)
-%F_TOGGLEITEMINCART Add a food item to the cart, or remove it if already there.
+% Gabe
+% F_TOGGLEITEMINCART Add a food item to the cart, or remove it if already there.
 %
 %   Inputs:
 %     cart     - cart struct with fields items (vector of food IDs) and totalCost

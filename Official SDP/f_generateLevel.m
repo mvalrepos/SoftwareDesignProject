@@ -1,5 +1,6 @@
 function [customer] = f_generateLevel(foodData)
-%F_GENERATELEVEL Randomly generate one customer (a level) that is guaranteed solvable.
+% Gabe
+% F_GENERATELEVEL Randomly generate one customer (a level) that is guaranteed solvable.
 %   Rolls for a diet and/or a nutrient to avoid, builds a hidden "solution cart"
 %   from foods that follow those rules, then asks for some of the nutrients that
 %   cart provides. Because the needs come from a real cart, the level can always

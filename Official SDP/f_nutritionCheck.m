@@ -1,5 +1,6 @@
 function [passed,problems,covered] = f_nutritionCheck(cart,customer,foodData)
-%F_NUTRITIONCHECK Check whether the cart meets a customer's needs and diet rules.
+% Gabe
+% F_NUTRITIONCHECK Check whether the cart meets a customer's needs and diet rules.
 %
 %   Inputs:
 %     cart     - cart struct with fields items (vector of food IDs) and totalCost

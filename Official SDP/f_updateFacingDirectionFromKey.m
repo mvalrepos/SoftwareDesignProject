@@ -1,5 +1,6 @@
 function [facingDirection] = f_updateFacingDirectionFromKey(currentFacing,key)
-%F_UPDATEFACINGDIRECTIONFROMKEY Update which way the player faces based on the key pressed.
+% Gabe
+% F_UPDATEFACINGDIRECTIONFROMKEY Update which way the player faces based on the key pressed.
 %   Directions: 1 = up, 2 = right, 3 = down, 4 = left
 %
 %   Inputs:
