@@ -1,0 +1,15 @@
+Todo List
+
+Marcy:
+    draw sprites for shelves
+    redraw the sprites for looking different ways
+    create manual screen that includes
+	    % how to play the game
+	    % what buttons do 
+	    % anything else that may need to be added (?)
+    add function headers to all functions
+    optional - redraw the main game window so it looks better
+    optional - exit button functionality (?) 
+    create parameters function 
+
+Gabe: 
