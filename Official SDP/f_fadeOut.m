@@ -17,9 +17,8 @@ spr_fade3 = 888;   % same value as spr_fade3 in the main file
 
 
 % this makes the last pause <weight>% faster than the first pause and
-weights = linspace(1, 0.3, nRows);           % array
-
 nRows = height(foreground);                  % scalar
+weights = linspace(1, 0.3, nRows);           % array
 
 % method used for adjustable transition time (why totalTime input is for)
 % evenly dispersed in each pause between
