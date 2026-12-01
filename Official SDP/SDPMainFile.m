@@ -1,8 +1,6 @@
 clc
 clear
 close all
-% reseed the random number generator so every run of MATLAB gives different levels
-rng('shuffle');
 
 % all initial passing in of sprites
 spr_blank = 1;
@@ -18,7 +16,7 @@ spr_Broccoli = 946;
 spr_Rice = 947;
 spr_Beans = 976;
 spr_Chicken = 977;
-spr_Salmon = 978;
+spr_Fish = 978;
 spr_Bacon = 979;
 spr_Eggs = 912;
 spr_Cheese = 913;
@@ -105,7 +103,7 @@ foodData(3)  = struct('name','Broccoli', 'sprite',spr_Broccoli,'nutrients',["vit
 foodData(4)  = struct('name','Rice',     'sprite',spr_Rice,    'nutrients',"carbs",                    'diets',plantDiets);
 foodData(5)  = struct('name','Beans',    'sprite',spr_Beans,   'nutrients',["protein" "fiber" "iron"], 'diets',plantDiets);
 foodData(6)  = struct('name','Chicken',  'sprite',spr_Chicken, 'nutrients',"protein",                  'diets',["halal" "kosher" "glutenfree" "dairyfree"]);
-foodData(7)  = struct('name','Salmon',   'sprite',spr_Salmon,  'nutrients',["protein" "omega3"],       'diets',["pescatarian" "halal" "kosher" "glutenfree" "dairyfree"]); % problem displaying 3 in omega3...
+foodData(7)  = struct('name','Fish',     'sprite',spr_Fish,  'nutrients',["protein" "omega3"],       'diets',["pescatarian" "halal" "kosher" "glutenfree" "dairyfree"]); % problem displaying 3 in omega3...
 foodData(8)  = struct('name','Bacon',    'sprite',spr_Bacon,   'nutrients',["protein" "fat"],          'diets',["glutenfree" "dairyfree"]);
 foodData(9)  = struct('name','Eggs',     'sprite',spr_Eggs,    'nutrients',["protein" "vitaminD"],     'diets',["vegetarian" "pescatarian" "halal" "kosher" "glutenfree" "dairyfree"]);
 foodData(10) = struct('name','Cheese',   'sprite',spr_Cheese,  'nutrients',["calcium" "protein"],      'diets',["vegetarian" "pescatarian" "halal" "kosher" "glutenfree"]);

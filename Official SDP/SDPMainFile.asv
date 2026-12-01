@@ -1,8 +1,6 @@
 clc
 clear
 close all
-% reseed the random number generator so every run of MATLAB gives different levels
-rng('shuffle');
 
 % all initial passing in of sprites
 spr_blank = 1;
@@ -105,7 +103,7 @@ foodData(3)  = struct('name','Broccoli', 'sprite',spr_Broccoli,'nutrients',["vit
 foodData(4)  = struct('name','Rice',     'sprite',spr_Rice,    'nutrients',"carbs",                    'diets',plantDiets);
 foodData(5)  = struct('name','Beans',    'sprite',spr_Beans,   'nutrients',["protein" "fiber" "iron"], 'diets',plantDiets);
 foodData(6)  = struct('name','Chicken',  'sprite',spr_Chicken, 'nutrients',"protein",                  'diets',["halal" "kosher" "glutenfree" "dairyfree"]);
-foodData(7)  = struct('name','Salmon',   'sprite',spr_Salmon,  'nutrients',["protein" "omega3"],       'diets',["pescatarian" "halal" "kosher" "glutenfree" "dairyfree"]); % problem displaying 3 in omega3...
+foodData(7)  = struct('name','Fish',     'sprite',spr_S,  'nutrients',["protein" "omega3"],       'diets',["pescatarian" "halal" "kosher" "glutenfree" "dairyfree"]); % problem displaying 3 in omega3...
 foodData(8)  = struct('name','Bacon',    'sprite',spr_Bacon,   'nutrients',["protein" "fat"],          'diets',["glutenfree" "dairyfree"]);
 foodData(9)  = struct('name','Eggs',     'sprite',spr_Eggs,    'nutrients',["protein" "vitaminD"],     'diets',["vegetarian" "pescatarian" "halal" "kosher" "glutenfree" "dairyfree"]);
 foodData(10) = struct('name','Cheese',   'sprite',spr_Cheese,  'nutrients',["calcium" "protein"],      'diets',["vegetarian" "pescatarian" "halal" "kosher" "glutenfree"]);
@@ -132,6 +130,7 @@ world = [TL_Wall TM_Wall TM_Wall TM_Wall TM_Wall TM_Wall TM_Wall TM_Wall TM_Wall
     LM_Wall spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank RM_Wall;
     LM_Wall spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank RM_Wall;
     BL_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BR_Wall;
+    LM_Wall spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank RM_Wall;
     LM_Wall spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank RM_Wall;
     LM_Wall spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank RM_Wall;
     BL_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BR_Wall;
@@ -313,7 +312,7 @@ while game
                         % add to the cart, but skip it if it's already in there (toggle would remove it)
                         if ~any(cart.items == foodID)
                             if numel(cart.items) < maxCartItems
-                                cart = f_toggleItemInCart(cart,foodID,foodData);
+                                cart = f_toggleItemInCart(cart,foodID);
                                 % show what's in the cart now
                                 disp("cart (" + numel(cart.items) + "/" + maxCartItems + "): " + strjoin(string({foodData(cart.items).name}),", "))
                                 % redraw inventory to correlate with what is picked up
@@ -340,6 +339,7 @@ while game
                     disp("Order accepted!")
                     levelComplete = true;
                     currentLevel = currentLevel + 1;
+                    [background1, foreground1] = f_updateInventory(spr_blank, maxCartItems, background1, foreground1, startingRowForInventory, startingColForInventory, inventorySpace, true);
                     % after the last level, go back to the title screen
                     if currentLevel > levelsPerGame
                         disp("You beat every level!")
@@ -351,7 +351,7 @@ while game
                     disp(problems)
                 end
 
-            else % a catch all in case something funky happens for testing purposes
+            else % in case something funky happens for testing purposes
                 disp("dude what")
                 disp(key)
             end

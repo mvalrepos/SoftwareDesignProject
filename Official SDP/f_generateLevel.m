@@ -60,9 +60,9 @@ solution = eligible(randperm(numel(eligible),solutionSize));
 % every nutrient that cart provides (duplicates removed)
 covered = unique([foodData(solution).nutrients]);
 
-% ask for 2-3 of those nutrients, so the level is always beatable
-numNeeds = min(randi([2 3]),numel(covered));
-needs = covered(randperm(numel(covered),numNeeds));
+% ask for 3 of those nutrients specific nutrients, so the level is always beatable
+
+needs = covered(randperm(numel(covered),3));
 
 % customer struct for easy access to level request and solution
 customer = struct('needs',needs,'avoid',avoid,'diets',diet,'maxCartItems',maxCartItems,'solution',solution);
