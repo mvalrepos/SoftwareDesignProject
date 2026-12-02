@@ -4,6 +4,7 @@ Marcy:
     draw sprites for shelves - I listed this in scope section as a potential skip ~Gabe
     redraw the sprites for looking different ways
     add function headers to all functions
+    make the parameters viewable by end user/player
     optional - redraw the main game window so it looks better
     optional - exit button functionality (?) 
      
