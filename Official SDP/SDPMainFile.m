@@ -172,7 +172,7 @@ while game
         startOfExitButtonRow = 8;
         startOfExitButtonCol = 3;
 
-        titleBackground = f_addWordToMatrix('Meal  Marathoner', titleBackground, length(titleBackground), startOfTitleTextRow, startOfTitleTextCol, false);
+        titleBackground = f_addTextToMatrix('Meal  Marathoner', titleBackground, length(titleBackground), startOfTitleTextRow, startOfTitleTextCol, false);
         [titleBackground, titleForeground] = f_addButtonToMatrix('Start',titleBackground,titleForeground,length(titleBackground),startOfStartButtonRow,startOfStartButtonCol);
         [titleBackground, titleForeground] = f_addButtonToMatrix('Exit',titleBackground,titleForeground,length(titleBackground),startOfExitButtonRow,startOfExitButtonCol);
         drawScene(game_scene, titleBackground, titleForeground);
@@ -198,6 +198,7 @@ while game
                 % change scenes
                 titleScene = false;
                 gameScene = f_generateManualScreen(rowsInManual,colsInManual);
+                drawScene(game_scene, titleBackground, titleForeground);
             else
                 % nothing should happen if you click anywhere else (easter egg potential?)
                 disp("bruh click one of the buttons not here")
@@ -240,6 +241,11 @@ while game
             solutionNames = string({foodData(customer.solution).name});
             disp("[debug] one valid cart: " + strjoin(solutionNames,", "))
         end
+
+        paramAmountOfRows = 20;
+        paramAmountOfCols = 40;
+
+        gameScene = f_generateParameterScreen(paramAmountOfRows, paramAmountOfCols, customer.needs, customer.avoid, customer.diets, maxCartItems);
 
         background1 = world;
         startingRowForTitleText = 3;

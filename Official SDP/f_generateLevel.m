@@ -61,7 +61,7 @@ covered = unique([foodData(solution).nutrients]);
 
 % ask for 3 of those nutrients specific nutrients, so the level is always beatable
 
-%random bug, sometimes when starting the game, a crash occurs and error states
+% random bug, sometimes when starting the game, a crash occurs and error states
 % Error using randperm
 % K must be less than or equal to N.
 needs = covered(randperm(numel(covered),3));

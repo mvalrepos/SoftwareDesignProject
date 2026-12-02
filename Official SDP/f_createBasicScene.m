@@ -1,15 +1,22 @@
 function [createdMatrix] = f_createBasicScene(amountOfRows,amountOfColumns)
-% Creates a matrix that is a scene with only walls and blank space anywhere there 
-% is not a wall.
+% % % % % % % % % % %
+% Author: Marceline Valdez
+% Course: ENGR 1181.01 - 4721
+% About this Function: Creates a matrix that uses a predetermined template of only walls on the corresponding edges and blank space everywhere else.
 %
-% Inputs:
-%   amountOfRows - the amount of rows you want the matrix to have
-%   amountOfColumns - the amount of columns you want the matrix to have
+%   Function Call
+%   Inputs:
+%     amountOfRows - the amount of rows you want the matrix to have
+%     amountOfColumns - the amount of columns you want the matrix to have
 %
-% Outputs:
-%   createdMatrix - the desired matrix with the desired amount of rows and columns
+%   Outputs:
+%     createdMatrix - the desired matrix with the desired amount of rows and columns
 %
+%   Text and Figure Displays: This function does not create or display any text or scenes, it only creates a matrix based on input parameters.
+%
+% % % % % % % % % % %
 
+% initialize all needed sprites
 spr_blank = 1;
 TL_Wall = 625;
 TM_Wall = 626;
@@ -20,11 +27,15 @@ BL_Wall = 689;
 BM_Wall = 690;
 BR_Wall = 691;
 
+% create a matrix that will be edited and output filled with blank sprites
 workingMatrix = ones(amountOfRows,amountOfColumns);
 
+% nested for loop that goes one by one through the matrix 
+% as the loops travel through the matrix, change the value to correspond to its place on the matrix
+% e.g. bottom of the matrix and not in the corners becomes bottom middle walls.
 for i = 1:height(workingMatrix)
     for j = 1:length(workingMatrix)
-        if (i == 1 && j == 1)
+        if (i == 1 && j == 1) 
             workingMatrix(i,j) = TL_Wall;
         elseif (i == height(workingMatrix) && j == 1)
             workingMatrix(i,j) = BL_Wall;
@@ -46,6 +57,6 @@ for i = 1:height(workingMatrix)
     end
 end
 
+% output the matrix after the nested for loops
 createdMatrix = workingMatrix;
-
 end

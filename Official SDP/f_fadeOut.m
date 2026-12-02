@@ -1,17 +1,25 @@
 function [outputBackground, outputForeground] = f_fadeOut(game_scene, inputBackground, inputForeground, totalTime)
-% Gabe
-% top-to-bottom wipe that speeds up as it goes
-% always uses the same fade sprites as the main file
+% % % % % % % % % % % 
+% Author: Gabe Wensinger
+% Course: ENGR 1181.01 - 4721
+% About this Function: Top-to-bottom wipe of the screen that speeds up as it goes.
 %
-% Inputs:
-%   game_scene       - the game window to draw the fade in (input only, not returned)
-%   inputBackground  - background matrix as it looks before the fade
-%   inputForeground  - foreground matrix as it looks before the fade
-%   totalTime        - how long the whole fade takes, in seconds
+%   Function Call
+%   Inputs:
+%     game_scene - the game window to draw the fade in (input only, not returned)
+%     inputBackground - background matrix as it looks before the fade
+%     inputForeground - foreground matrix as it looks before the fade
+%     totalTime - how long the whole fade takes, in seconds
 %
-% Outputs:
-%   outputBackground - background after the fade (every row is spr_fade2)
-%   outputForeground - foreground after the fade (every tile is spr_fade3)
+%   Outputs:
+%     outputBackground - background after the fade (every row is spr_fade2)
+%     outputForeground - foreground after the fade (every tile is spr_fade3)
+%
+%   Text and Figure Displays: This function does not display any text or figures, it only alters sprites on the game matrix.
+%
+%   Contributors: Marceline Valdez
+%   
+% % % % % % % % % % %
 
 % work on copies so the originals passed in are never touched
 workingBackground = inputBackground;

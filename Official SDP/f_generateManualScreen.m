@@ -1,25 +1,31 @@
 function [screenClosed] = f_generateManualScreen(amountOfRows,amountOfColumns)
-% Shows the manual for the game to the player, opens a separate game window
-% that displays the info of the game as well as a prompt to close the menu with a click.
+% Author: Marceline Valdez
+% Course: ENGR 1181.01 - 4721
+% About this Function: Create the manual screen for the game.
 %
-% Inputs:
-%   amountOfRows - the amount of rows you want the manual to have
-%   amountOfColumns - the amount of columns you want the manual to have
+%   Function Call
+%   Inputs:
+%     amountOfRows - amount of rows in the matrix that makes up the manual display window
+%     amountOfColumns - amount of columns in the matrix that makes up the manual display window
 %
-% Outputs:
+%   Outputs:
+%     screenClosed - returns true when this screen closes so that the game window resumes properly
 %
-%
-%   Requires f_addWordToMatrix and f_fadeOut
+%   Text and Figure Displays: This function creates a new figure called manual_scene, which shows the instructions and manual to the player.
+%   
+% % % % % % % % % % %
 
+% initialize the manual scene and needed values/matrix
 manual_scene = simpleGameEngine('updatedretro_pack.png',16,16,5,[25,25,55]);
-
 spr_blank = 1;
 spr_leftEndButton = 193;
 spr_rightEndButton = 195;
 spr_midButton = 194;
 background = f_createBasicScene(amountOfRows, amountOfColumns);
+foreground = spr_blank * ones(size(background));
 spaceFromEdge = 1;
 
+% initialize the output variable to be false until the condition to close the screen is fulfilled
 screenClosed = false;
 
 % Title Text
@@ -27,18 +33,17 @@ manualTitleTextRow = 3;
 manualTitleTextCol = 3;
 titleText = 'Manual';
 
-background = f_addWordToMatrix(titleText, background, length(background) - spaceFromEdge, manualTitleTextRow, manualTitleTextCol, false);
-foreground = spr_blank * ones(size(background));
+background = f_addTextToMatrix(titleText, background, length(background) - spaceFromEdge, manualTitleTextRow, manualTitleTextCol, false);
 
 % How to play Text - how to play will always be indexed in relation to the title text
 howToPlayTextRow = manualTitleTextRow + 2;
 howToPlayTextCol = manualTitleTextRow + 1;
-howToPlayText = 'How To Play: Create a cart of items that fufills the needs of the customer. Make sure to check the needs and restrictions of the customer.';
+howToPlayText = 'How To Play: Create a cart of items that fulfills the needs of the customer. Make sure to check the needs and restrictions of the customer.';
 
-background = f_addWordToMatrix(howToPlayText, background, (length(background) - spaceFromEdge), howToPlayTextRow, howToPlayTextCol, true);
+background = f_addTextToMatrix(howToPlayText, background, (length(background) - spaceFromEdge), howToPlayTextRow, howToPlayTextCol, true);
 foreground = spr_blank * ones(size(background));
 
-% Button Description Texts
+% Button Description Texts - indexed in relation to how to play text
 eButtonDescriptionRow = 11;
 eButtonDescriptionCol = howToPlayTextCol;
 cButtonDescriptionRow = eButtonDescriptionRow + 2;
@@ -53,13 +58,13 @@ cButtonDescriptionText = 'Press C to submit your cart';
 wasdMovementDescription = 'Press WASD or Arrow Keys to move around';
 mButtonDescriptionText = 'Press M to view the manual at any time';
 
-background = f_addWordToMatrix(eButtonDescriptionText, background, (length(background) - spaceFromEdge), eButtonDescriptionRow, eButtonDescriptionCol, false);
+background = f_addTextToMatrix(eButtonDescriptionText, background, (length(background) - spaceFromEdge), eButtonDescriptionRow, eButtonDescriptionCol, false);
 
-background = f_addWordToMatrix(cButtonDescriptionText, background, (length(background) - spaceFromEdge), cButtonDescriptionRow, cButtonDescriptionCol, false);
+background = f_addTextToMatrix(cButtonDescriptionText, background, (length(background) - spaceFromEdge), cButtonDescriptionRow, cButtonDescriptionCol, false);
 
-background = f_addWordToMatrix(wasdMovementDescription, background, (length(background) - spaceFromEdge), movementDescriptionRow, movementDescriptionCol, false);
+background = f_addTextToMatrix(wasdMovementDescription, background, (length(background) - spaceFromEdge), movementDescriptionRow, movementDescriptionCol, false);
 
-background = f_addWordToMatrix(mButtonDescriptionText, background, (length(background) - spaceFromEdge), mButtonDescriptionRow, mButtonDescriptionCol, false);
+background = f_addTextToMatrix(mButtonDescriptionText, background, (length(background) - spaceFromEdge), mButtonDescriptionRow, mButtonDescriptionCol, false);
 
 % Restrictions Text
 
@@ -68,11 +73,11 @@ restrictionsCol = howToPlayTextCol;
 
 restrictionsText = 'Click the button below to view the possible restrictions';
 
-background = f_addWordToMatrix(restrictionsText, background, (length(background) - spaceFromEdge), restrictionsRow, restrictionsCol, true);
+background = f_addTextToMatrix(restrictionsText, background, (length(background) - spaceFromEdge), restrictionsRow, restrictionsCol, true);
 
-% Restrictions
+% Restrictions Button
 
-restrictionButtonRow = restrictionsRow + 3;
+restrictionButtonRow = restrictionsRow + 5;
 restrictionButtonCol = howToPlayTextCol + 16;
 restrictionButtonText = 'Restrictions';
 
@@ -84,7 +89,7 @@ clickToCloseRow = (height(background) - 2);
 clickToCloseCol = (length(background) - 9);
 clickToCloseText = '<: Close';
 
-background = f_addWordToMatrix(clickToCloseText, background, (length(background) - spaceFromEdge), clickToCloseRow, clickToCloseCol, false);
+background = f_addTextToMatrix(clickToCloseText, background, (length(background) - spaceFromEdge), clickToCloseRow, clickToCloseCol, false);
 
 drawScene(manual_scene, background, foreground);
 
@@ -93,7 +98,7 @@ while ~screenClosed
     [rowClicked, colClicked] = getMouseInput(manual_scene);
 
     if (background(rowClicked,colClicked) == spr_rightEndButton) || (background(rowClicked,colClicked) == spr_midButton) || (background(rowClicked,colClicked) == spr_leftEndButton)
-        
+        % if restrictions button were clicked, open a new scene that contains details about restrictions
     else
         % screen fade out
         f_fadeOut(manual_scene, background, foreground, 0.4);

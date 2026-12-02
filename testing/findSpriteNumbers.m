@@ -66,6 +66,8 @@ currentSprite = 1;
 % spr_leftEndButton = 193;
 % spr_rightEndButton = 195;
 % spr_midOfButton = 194;
+% spr_exclamationPoint = 820;
+% randomCharacterSprites = [185, 222, 243, 255, 275, 307, 320, 345, 346, 347, 348, 349, 350, 351, 352];
 
 game_scene = simpleGameEngine('retro_pack.png',16,16,5,[125,125,125]);
 

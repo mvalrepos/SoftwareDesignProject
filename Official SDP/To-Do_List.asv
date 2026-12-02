@@ -1,0 +1,22 @@
+Todo List
+
+Both:
+
+    A mechanism to clear the inventory/remove a food item in the inventory after it is picked up
+        (i believe toggleItemInCart is meant to do this but in small amount of testing i havent gotten it to work)
+        (may need to update the f_updateInventory to reflect the change visually or rework to clear the inventory as a whole to make it easier)
+    Another button to maybe re-display the current parameters incase the player forgets?
+        (would have to add it to the manual as well)
+    OPTION - restrictions screen that details what each restriction means
+        (mostly for diets & their terms)
+
+Marcy:
+    optional - draw sprites for shelves
+    redraw the sprites for looking different ways
+    add function headers to all functions
+    optional - redraw the main game window so it looks better
+    optional - exit button functionality (?) 
+
+Gabe: 
+create parameters function - Done
+add collision to foods - Done
