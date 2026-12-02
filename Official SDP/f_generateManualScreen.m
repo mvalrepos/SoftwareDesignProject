@@ -52,11 +52,14 @@ movementDescriptionRow = eButtonDescriptionRow + 4;
 movementDescriptionCol = howToPlayTextCol;
 mButtonDescriptionRow = eButtonDescriptionRow + 6;
 mButtonDescriptionCol = howToPlayTextCol;
+xButtonDescriptionRow = eButtonDescriptionRow + 8;
+xButtonDescriptionCol = howToPlayTextCol;
 
 eButtonDescriptionText = 'Press E when facing a food to interact';
 cButtonDescriptionText = 'Press C to submit your cart';
 wasdMovementDescription = 'Press WASD or Arrow Keys to move around';
 mButtonDescriptionText = 'Press M to view the manual at any time';
+xButtonDescriptionText = 'Press X to view the customer order at any time';
 
 background = f_addTextToMatrix(eButtonDescriptionText, background, (length(background) - spaceFromEdge), eButtonDescriptionRow, eButtonDescriptionCol, false);
 
@@ -66,9 +69,11 @@ background = f_addTextToMatrix(wasdMovementDescription, background, (length(back
 
 background = f_addTextToMatrix(mButtonDescriptionText, background, (length(background) - spaceFromEdge), mButtonDescriptionRow, mButtonDescriptionCol, false);
 
+background = f_addTextToMatrix(xButtonDescriptionText, background, (length(background) - spaceFromEdge), xButtonDescriptionRow, xButtonDescriptionCol, true);
+
 % Restrictions Text
 
-restrictionsRow = mButtonDescriptionRow + 2;
+restrictionsRow = xButtonDescriptionRow + 3;
 restrictionsCol = howToPlayTextCol;
 
 restrictionsText = 'Click the button below to view the possible restrictions';

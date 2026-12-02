@@ -1,4 +1,4 @@
-function [screenClosed] = f_generateParameterScreen(amountOfRows,amountOfColumns, inputNeeds, inputAvoid, inputDiet, cartLimit)
+function [screenClosed] = f_generateParameterScreen(amountOfRows,amountOfColumns, inputNeeds, inputAvoid, inputDiet, cartLimit, nameString, characterSprite)
 % % % % % % % % % % % 
 % Author: Marceline Valdez
 % Course: ENGR 1181.01 - 4721
@@ -12,6 +12,8 @@ function [screenClosed] = f_generateParameterScreen(amountOfRows,amountOfColumns
 %     inputAvoid - the current avoids of the customer
 %     inputDiet - the current dietary restrictions of the customer
 %     cartLimit - amount of the maximum items allowed in the cart
+%     nameString - the name of the generated customer
+%     characterSprite - the sprite of the generated customer
 %
 %   Outputs:
 %     screenClosed - returns true when this screen closes so that the game window resumes properly
@@ -32,13 +34,16 @@ spaceFromEdge = 1;
 % Initialize the output variable to be false until the condition to close the screen is fulfilled
 screenClosed = false;
 
+% Add a randomly generated character to the parameter screen
+characterSpriteRow = 3;
+characterSpriteCol = 3;
+background(characterSpriteRow, characterSpriteCol) = characterSprite;
+
 % Write the title text to the matrix
 introTextRow = 3;
-introTextCol = 3;
+introTextCol = 5;
 % pick a random name and a random sprite using the ~ character
-randomNames = ["Michael", "Thomas", "Franklin", "Peter", "Mike", "John", "Alex", "Josie", "Martha", "Edna", "Harrison", "Yasmin", "Riley", "Tessa", "Dr Herak", "Jason", "RJ"];
-randomNameString = randomNames(randi(length(randomNames)));
-introText = convertStringsToChars(strcat("Hello! I am ", randomNameString,'.   ~'));
+introText = convertStringsToChars(strcat("Hello! I am ", nameString,'.'));
 
 background = f_addTextToMatrix(introText, background, length(background) - spaceFromEdge, introTextRow, introTextCol, false);
 

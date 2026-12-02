@@ -81,8 +81,6 @@ spr_yes = 824;
 spr_no = 827;
 spr_leftclick = 510;
 spr_exclamationPoint = 820;
-randomCharacterSprites = [185, 222, 243, 255, 275, 307, 320, 345, 346, 347, 348, 349, 350, 351, 352];
-amountOfRandomCharacterSprites = length(randomCharacterSprites);
 
 % for the entire length of the string
 for i = 1:length(newString)
@@ -180,9 +178,9 @@ for i = 1:length(newString)
             translationArray(1,i) = spr_9;
         case '-'
             translationArray(1,i) = spr_hyphen;
-        case '~'
+        % case '~'
             % this is the only unique case in which if the character is a ~, randomly output from a selection of sprites
-            translationArray(1,i) = randomCharacterSprites(randi(amountOfRandomCharacterSprites));
+            % translationArray(1,i) = randomCharacterSprites(randi(amountOfRandomCharacterSprites));
         otherwise
             % this is a random sprite so it's easier to catch when a character isn't supported
             translationArray(1,i) = 856; 

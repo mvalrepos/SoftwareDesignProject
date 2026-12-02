@@ -90,30 +90,28 @@ spr_leftEndButton = 193;
 spr_rightEndButton = 195;
 spr_midButton = 194;
 
-
-
 % food database, indexed by food ID (the ID is the number in parentheses)
 % nutrients = the 1-3 nutritional impacts the food has
 % diets = every diet the food is compatible with
 
 % stuff that satisfies everything gets the plantDiets array because that is
 % cleaner
-plantDiets = ["vegan" "vegetarian" "pescatarian" "halal" "kosher" "glutenfree" "dairyfree"];
+plantDiets = ["vegan" "vegetarian" "pescatarian" "halal" "kosher" "gluten-free" "dairy-free"];
 
-foodData(1)  = struct('name','Apple',    'sprite',spr_Apple,   'nutrients',["fiber" "vitaminC"],       'diets',plantDiets);
+foodData(1)  = struct('name','Apple',    'sprite',spr_Apple,   'nutrients',["fiber" "vitamin-C"],       'diets',plantDiets);
 foodData(2)  = struct('name','Banana',   'sprite',spr_Banana,  'nutrients',["potassium" "carbs"],      'diets',plantDiets);
-foodData(3)  = struct('name','Broccoli', 'sprite',spr_Broccoli,'nutrients',["vitaminC" "fiber"],       'diets',plantDiets);
+foodData(3)  = struct('name','Broccoli', 'sprite',spr_Broccoli,'nutrients',["vitamin-C" "fiber"],       'diets',plantDiets);
 foodData(4)  = struct('name','Rice',     'sprite',spr_Rice,    'nutrients',"carbs",                    'diets',plantDiets);
 foodData(5)  = struct('name','Beans',    'sprite',spr_Beans,   'nutrients',["protein" "fiber" "iron"], 'diets',plantDiets);
-foodData(6)  = struct('name','Chicken',  'sprite',spr_Chicken, 'nutrients',"protein",                  'diets',["halal" "kosher" "glutenfree" "dairyfree"]);
-foodData(7)  = struct('name','Fish',     'sprite',spr_Fish,  'nutrients',["protein" "omega3"],       'diets',["pescatarian" "halal" "kosher" "glutenfree" "dairyfree"]); % problem displaying 3 in omega3...
+foodData(6)  = struct('name','Chicken',  'sprite',spr_Chicken, 'nutrients',"protein",                  'diets',["halal" "kosher" "gluten-free" "dairy-free"]);
+foodData(7)  = struct('name','Fish',     'sprite',spr_Fish,  'nutrients',["protein" "omega-3"],       'diets',["pescatarian" "halal" "kosher" "gluten-free" "dairy-free"]); % problem displaying 3 in omega3...
 foodData(8)  = struct('name','Bacon',    'sprite',spr_Bacon,   'nutrients',["protein" "fat"],          'diets',["glutenfree" "dairyfree"]);
-foodData(9)  = struct('name','Eggs',     'sprite',spr_Eggs,    'nutrients',["protein" "vitaminD"],     'diets',["vegetarian" "pescatarian" "halal" "kosher" "glutenfree" "dairyfree"]);
-foodData(10) = struct('name','Cheese',   'sprite',spr_Cheese,  'nutrients',["calcium" "protein"],      'diets',["vegetarian" "pescatarian" "halal" "kosher" "glutenfree"]);
-foodData(11) = struct('name','Milk',     'sprite',spr_Milk,    'nutrients',["calcium" "vitaminD"],     'diets',["vegetarian" "pescatarian" "halal" "kosher" "glutenfree"]);
-foodData(12) = struct('name','OJ',       'sprite',spr_OJ,      'nutrients',["vitaminC" "sugar"],       'diets',plantDiets);
+foodData(9)  = struct('name','Eggs',     'sprite',spr_Eggs,    'nutrients',["protein" "vitamin-D"],     'diets',["vegetarian" "pescatarian" "halal" "kosher" "gluten-free" "dairy-free"]);
+foodData(10) = struct('name','Cheese',   'sprite',spr_Cheese,  'nutrients',["calcium" "protein"],      'diets',["vegetarian" "pescatarian" "halal" "kosher" "gluten-free"]);
+foodData(11) = struct('name','Milk',     'sprite',spr_Milk,    'nutrients',["calcium" "vitamin-D"],     'diets',["vegetarian" "pescatarian" "halal" "kosher" "gluten-free"]);
+foodData(12) = struct('name','OJ',       'sprite',spr_OJ,      'nutrients',["vitamin-C" "sugar"],       'diets',plantDiets);
 foodData(13) = struct('name','Soy Milk', 'sprite',spr_SoyMilk, 'nutrients',["protein" "calcium"],      'diets',plantDiets);
-foodData(14) = struct('name','Bread',    'sprite',spr_Bread,   'nutrients',["carbs" "fiber"],          'diets',plantDiets(plantDiets ~= "glutenfree"));
+foodData(14) = struct('name','Bread',    'sprite',spr_Bread,   'nutrients',["carbs" "fiber"],          'diets',plantDiets(plantDiets ~= "gluten-free"));
 foodData(15) = struct('name','Donut',    'sprite',spr_Donut,   'nutrients',["sugar" "carbs" "fat"],    'diets',["vegetarian" "pescatarian" "halal" "kosher"]);
 
 % player sprites in the order [up right down left] (matches facingDirection 1 to 4)
@@ -234,10 +232,15 @@ while game
         end
         disp("Cart limit: " + maxCartItems + " items")
 
+        randomNames = ["Michael", "Thomas", "Franklin", "Peter", "Mike", "John", "Alex", "Josie", "Martha", "Edna", "Harrison", "Yasmin", "Riley", "Tessa", "Dr Herak", "Jason", "RJ"];
+        randomNameString = randomNames(randi(length(randomNames)));
+
+        randomCustomerSprite = f_randomlyPickCharacterSprite();
+
         paramAmountOfRows = 20;
         paramAmountOfCols = 40;
 
-        gameScene = f_generateParameterScreen(paramAmountOfRows, paramAmountOfCols, customer.needs, customer.avoid, customer.diets, maxCartItems);
+        gameScene = f_generateParameterScreen(paramAmountOfRows, paramAmountOfCols, customer.needs, customer.avoid, customer.diets, maxCartItems,randomNameString, randomCustomerSprite);
 
         background1 = world;
         startingRowForTitleText = 3;
@@ -289,7 +292,7 @@ while game
             row = player_row;
             col = player_col;
 
-            if (key ~= "e" && key ~= "c" && key ~= "m")
+            if (key ~= "e" && key ~= "c" && key ~= "m" && key ~= "x")
                 % movement key: try to move the player
                 [row, col, game] = f_playerMovement(key,player_row,player_col,background1);
                 % turn to face the key pressed, even if a wall or shelf blocked the move
@@ -355,6 +358,9 @@ while game
             elseif (key == "m")
                 f_fadeOut(game_scene,background1,foreground1,0.4);
                 gameScene = f_generateManualScreen(rowsInManual,colsInManual);
+            elseif (key == "x")
+                f_fadeOut(game_scene,background1,foreground1,0.4);
+                gameScene = f_generateParameterScreen(paramAmountOfRows, paramAmountOfCols, customer.needs, customer.avoid, customer.diets, maxCartItems,randomNameString,randomCustomerSprite);
             else % in case something funky happens for testing purposes
                 disp("dude what")
                 disp(key)

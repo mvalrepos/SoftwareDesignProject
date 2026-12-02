@@ -4,8 +4,6 @@ Both:
     A mechanism to clear the inventory/remove a food item in the inventory after it is picked up
         (i believe toggleItemInCart is meant to do this but in small amount of testing i havent gotten it to work)
         (may need to update the f_updateInventory to reflect the change visually or rework to clear the inventory as a whole to make it easier)
-    Another button to maybe re-display the current parameters incase the player forgets?
-        (would have to add it to the manual as well)
     OPTIONAL - restrictions screen that details what each restriction means
         (mostly for diets & their terms)
     Have a brief success/try again window pop up when submitting a cart depending on success or fail?

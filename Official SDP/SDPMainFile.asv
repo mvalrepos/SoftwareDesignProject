@@ -90,8 +90,6 @@ spr_leftEndButton = 193;
 spr_rightEndButton = 195;
 spr_midButton = 194;
 
-
-
 % food database, indexed by food ID (the ID is the number in parentheses)
 % nutrients = the 1-3 nutritional impacts the food has
 % diets = every diet the food is compatible with
@@ -274,6 +272,11 @@ while game
 
         % draw the player using the sprite for the direction they're facing
         foreground1(player_row,player_col) = playerSprites(facingDirection);
+
+        levelTextRow = 2;
+        levelTextCol = 2;
+        levelText = convertStringsToChars(strcat(("Level: "), int2str(currentLevel)));
+        background1 = f_addTextToMatrix(levelText, background1,width(background1),levelTextRow,levelTextCol,false);
         drawScene(game_scene, background1, foreground1);
 
         while gameScene && ~levelComplete
@@ -284,7 +287,7 @@ while game
             row = player_row;
             col = player_col;
 
-            if (key ~= "e" && key ~= "c" && key ~= "m")
+            if (key ~= "e" && key ~= "c" && key ~= "m" && key ~= "x")
                 % movement key: try to move the player
                 [row, col, game] = f_playerMovement(key,player_row,player_col,background1);
                 % turn to face the key pressed, even if a wall or shelf blocked the move
@@ -350,6 +353,9 @@ while game
             elseif (key == "m")
                 f_fadeOut(game_scene,background1,foreground1,0.4);
                 gameScene = f_generateManualScreen(rowsInManual,colsInManual);
+            elseif (key == "x")
+                f_fadeOut(game_scene,background1,foreground1,0.4);
+                
             else % in case something funky happens for testing purposes
                 disp("dude what")
                 disp(key)
