@@ -9,8 +9,8 @@ spr_playerUp = 27;
 spr_playerRight = 28;
 spr_playerLeft = 29;
 spr_goal = 658;
+
 spr_Apple = 944;
-% swap in real art for the foods other than apple !!!
 spr_Banana = 945;
 spr_Broccoli = 946;
 spr_Rice = 947;
