@@ -17,6 +17,7 @@ Marcy:
     redraw the sprites for looking different ways
     optional - redraw the main game window so it looks better
     optional - exit button functionality (?) 
+    redraw the sprites for wordToMatrix for things like commas and hyphens
 
 Gabe: 
 create parameters function - Done
