@@ -9,8 +9,8 @@ spr_playerUp = 27;
 spr_playerRight = 28;
 spr_playerLeft = 29;
 spr_goal = 658;
+
 spr_Apple = 944;
-% swap in real art for the foods other than apple !!!
 spr_Banana = 945;
 spr_Broccoli = 946;
 spr_Rice = 947;
@@ -90,13 +90,16 @@ spr_leftEndButton = 193;
 spr_rightEndButton = 195;
 spr_midButton = 194;
 
-% diet tags every plant-based food gets (vegan foods are also fine for all the other diets here)
-plantDiets = ["vegan" "vegetarian" "pescatarian" "halal" "kosher" "glutenfree" "dairyfree"];
+
 
 % food database, indexed by food ID (the ID is the number in parentheses)
-% sprite = what the food looks like on the shelf and on the detail screen
 % nutrients = the 1-3 nutritional impacts the food has
-% diets = every diet the food is compatible with (a customer on that diet can only take foods with the tag)
+% diets = every diet the food is compatible with
+
+% stuff that satisfies everything gets the plantDiets array because that is
+% cleaner
+plantDiets = ["vegan" "vegetarian" "pescatarian" "halal" "kosher" "glutenfree" "dairyfree"];
+
 foodData(1)  = struct('name','Apple',    'sprite',spr_Apple,   'nutrients',["fiber" "vitaminC"],       'diets',plantDiets);
 foodData(2)  = struct('name','Banana',   'sprite',spr_Banana,  'nutrients',["potassium" "carbs"],      'diets',plantDiets);
 foodData(3)  = struct('name','Broccoli', 'sprite',spr_Broccoli,'nutrients',["vitaminC" "fiber"],       'diets',plantDiets);

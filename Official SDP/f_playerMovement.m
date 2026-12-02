@@ -20,9 +20,10 @@ function [outputPlayerRow,outputPlayerCol,gameState] = f_playerMovement(keyInput
 %   gameState        - true to keep the game running, false if Escape was pressed
 
 % sprite numbers that block movement (hardcoded same as the main script)
-wallSprites = [625 626 627 ...   % TL_Wall TM_Wall TR_Wall
-               657 658 659 ...   % LM_Wall MM_Wall RM_Wall
-               689 690 691];     % BL_Wall BM_Wall BR_Wall
+wallSprites = [625 626 627 ...  % TL_Wall TM_Wall TR_Wall
+               657 658 659 ...  % LM_Wall MM_Wall RM_Wall
+               689 690 691 ...  % BL_Wall BM_Wall BR_Wall
+               944 945 946 947 976 977 978 979 912 913 914 915 943 942 941]; % food sprites
 
 % defaults so the outputs are always defined, even for non-movement keys
 outputPlayerRow = inputPlayerRow;
