@@ -171,7 +171,7 @@ while game
 
         titleBackground = f_addTextToMatrix('Meal  Marathoner', titleBackground, length(titleBackground), startOfTitleTextRow, startOfTitleTextCol, false);
         [titleBackground, titleForeground] = f_addButtonToMatrix('Start',titleBackground,titleForeground,length(titleBackground),startOfStartButtonRow,startOfStartButtonCol);
-        [titleBackground, titleForeground] = f_addButtonToMatrix('Exit',titleBackground,titleForeground,length(titleBackground),startOfExitButtonRow,startOfExitButtonCol);
+        % [titleBackground, titleForeground] = f_addButtonToMatrix('Exit',titleBackground,titleForeground,length(titleBackground),startOfExitButtonRow,startOfExitButtonCol);
         drawScene(game_scene, titleBackground, titleForeground);
         
         % interact loop for title scene
@@ -274,6 +274,11 @@ while game
 
         % draw the player using the sprite for the direction they're facing
         foreground1(player_row,player_col) = playerSprites(facingDirection);
+
+        levelTextRow = 2;
+        levelTextCol = 2;
+        levelText = convertStringsToChars(strcat(("Level: "), int2str(currentLevel)));
+        background1 = f_addTextToMatrix(levelText, background1,width(background1),levelTextRow,levelTextCol,false);
         drawScene(game_scene, background1, foreground1);
 
         while gameScene && ~levelComplete

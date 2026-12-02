@@ -8,7 +8,6 @@ Both:
         (would have to add it to the manual as well)
     OPTIONAL - restrictions screen that details what each restriction means
         (mostly for diets & their terms)
-    Show current level somewhere? Most likely in main game screen.
     Have a brief success/try again window pop up when submitting a cart depending on success or fail?
 
 Marcy:
@@ -19,4 +18,3 @@ Marcy:
     redraw the sprites for wordToMatrix for things like commas and hyphens
 
 Gabe: 
-    bug on line 64 of f_generateLevel where game will crash on startup
