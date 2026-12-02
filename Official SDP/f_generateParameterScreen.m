@@ -36,7 +36,7 @@ screenClosed = false;
 introTextRow = 3;
 introTextCol = 3;
 % pick a random name and a random sprite using the ~ character
-randomNames = ["Michael", "Thomas", "Franklin", "Peter", "Mike", "John", "Alex", "Josie", "Martha", "Edna", "Harrison", "Yasmin", "Riley", "Tessa", "Amber", "Emile", "Juliet"];
+randomNames = ["Michael", "Thomas", "Franklin", "Peter", "Mike", "John", "Alex", "Josie", "Martha", "Edna", "Harrison", "Yasmin", "Riley", "Tessa", "Dr Herak", "Jason", "RJ"];
 randomNameString = randomNames(randi(length(randomNames)));
 introText = convertStringsToChars(strcat("Hello! I am ", randomNameString,'.   ~'));
 
@@ -45,7 +45,7 @@ background = f_addTextToMatrix(introText, background, length(background) - space
 % Write the needs text to the matrix based on input
 needsTextRow = introTextRow + 2;
 needsTextCol = introTextCol + 1;
-needsText = convertStringsToChars(strcat("I need ", strjoin(inputNeeds,", "), "."));
+needsText = convertStringsToChars(strcat("I need ", strjoin(inputNeeds," and "), "."));
 
 background = f_addTextToMatrix(needsText, background, (length(background) - spaceFromEdge), needsTextRow, needsTextCol, true);
 

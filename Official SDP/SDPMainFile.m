@@ -150,14 +150,11 @@ game = true;
 titleScene = true;
 gameScene = false;
 currentInventory = [];
-inventorySpace = 1;
+inventorySpace = 0;
 
-% level progress: each game is levelsPerGame random levels in a row
+% level progress: each game is levelsPerGame levels in a row
 currentLevel = 1;
 levelsPerGame = 5;
-    
-% DEBUG MODE: set to true to print one valid cart for each generated level in the command window (for testing)
-debugMode = false;
 
 while game
     if titleScene
@@ -182,7 +179,7 @@ while game
             [rowClicked,colClicked] = getMouseInput(game_scene);
 
             % if the place clicked has the same background as one of the buttons
-            if ((titleBackground(rowClicked,colClicked) == spr_rightEndButton) || (titleBackground(rowClicked,colClicked) == spr_midButton) || (titleBackground(rowClicked,colClicked) == spr_leftEndButton))
+            if ((titleBackground(rowClicked,colClicked) == spr_leftEndButton) || (titleBackground(rowClicked,colClicked) == spr_midButton) || (titleBackground(rowClicked,colClicked) == spr_rightEndButton))
                 disp("you have clicked a button")
                 % TODO: how to differentiate which button is pressed?
                 % create different sprites of different colored button backgrounds and differentiate based on that
@@ -226,7 +223,7 @@ while game
         % becomes true when the player passes checkout
         levelComplete = false;
 
-        % show the customer's request in the command window until it's drawn on screen
+        % show the customer's request in the command window for now
         disp("---------- LEVEL " + currentLevel + " of " + levelsPerGame + " ----------")
         disp("Needs:      " + strjoin(customer.needs," + "))
         if ~isempty(customer.avoid)
@@ -236,11 +233,6 @@ while game
             disp("Diet:       " + strjoin(customer.diets,", "))
         end
         disp("Cart limit: " + maxCartItems + " items")
-        % testing helper: print one cart that beats this level
-        if debugMode == true
-            solutionNames = string({foodData(customer.solution).name});
-            disp("[debug] one valid cart: " + strjoin(solutionNames,", "))
-        end
 
         paramAmountOfRows = 20;
         paramAmountOfCols = 40;
@@ -368,6 +360,7 @@ while game
             player_col = col;
             % draw the player with the sprite for the current facing direction
             foreground1(player_row,player_col) = playerSprites(facingDirection);
+
             % if the player moved, erase the sprite from the old tile
             if(old_row ~= player_row || old_col ~= player_col)
                 foreground1(old_row,old_col) = spr_blank;

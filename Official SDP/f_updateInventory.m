@@ -19,8 +19,6 @@ function [outputBackground, outputForeground] = f_updateInventory(inputFoodSprit
 %     outputForeground - the updated foreground matrix with the updated inventory values
 %
 %   Text and Figure Displays: This function does not display any text or figures, it only alters sprite on the game matrix.
-%
-%   Contributors: Gabe Wensinger
 %   
 % % % % % % % % % % %
 

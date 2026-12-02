@@ -1,30 +1,39 @@
-function [outputPlayerRow,outputPlayerCol,gameState] = f_playerMovement(keyInput,inputPlayerRow,inputPlayerCol,backgroundMatrix)
-% Gabe
-% move the player one tile based on a key press
-% with added wall collision.
-
-% Takes the key the player just pressed and returns the player's new grid
-% position. W/A/S/D move the player up/left/down/right by one tile, but the
-% move is rejected if the destination tile in backgroundMatrix is a wall or
-% is outside the matrix. Escape signals that the game should quit. Any
-% other key leaves the position unchanged.
+function [outputPlayerRow,outputPlayerCol,gameState] = f_playerMovement(keyInput,inputPlayerRow,inputPlayerCol, backgroundMatrix)
+% % % % % % % % % % %
+% Author: Gabe Wensinger
+% Course: ENGR 1181.01 - 4721
+% About this Function: Move the player one tile based on a key press, with
+%   wall collision.
 %
-% Inputs:
-%   keyInput         - 'w', 'a', 's', 'd', 'escape')
-%   inputPlayerRow   - the player's current row in the scene matrix
-%   inputPlayerCol   - the player's current column in the scene matrix
-%   backgroundMatrix - the scene's background sprite matrix (walls, floors...)
+%   Function Call
+%   Inputs:
+%     keyInput - the key the player just pressed ('w', 'a', 's', 'd', or
+%                  'escape')
+%     inputPlayerRow - the player's current row in the scene matrix
+%     inputPlayerCol - the player's current column in the scene matrix
+%     backgroundMatrix - the scene's background sprite matrix (walls,
+%                  floors, food sprites) used to check for collisions.
 %
-% Outputs:
-%   outputPlayerRow  - the player's row after the move (unchanged if blocked or no move)
-%   outputPlayerCol  - the player's column after the move (unchanged if blocked or no move)
-%   gameState        - true to keep the game running, false if Escape was pressed
+%   Outputs:
+%     outputPlayerRow - the player's row after the move (unchanged if the
+%                  move is blocked or the key is not a movement key)
+%     outputPlayerCol - the player's column after the move (unchanged if
+%                  the move is blocked or the key is not a movement key)
+%     gameState - true to keep the game running, false if Escape was pressed
+%
+%   Text and Figure Displays: This function does not create any figures. It
+%   displays "error - wrong key" in the command window if an unrecognized key
+%   is pressed, and closes all open figures when Escape is pressed.
+%
+%   Contributors: Marceline Valdez
+%
+% % % % % % % % % % %
 
 % sprite numbers that block movement (hardcoded same as the main script)
-wallSprites = [625 626 627 ...  % TL_Wall TM_Wall TR_Wall
-               657 658 659 ...  % LM_Wall MM_Wall RM_Wall
-               689 690 691 ...  % BL_Wall BM_Wall BR_Wall
-               944 945 946 947 976 977 978 979 912 913 914 915 943 942 941]; % food sprites
+blockedSprites = [625 626 627 ...  % TL_Wall TM_Wall TR_Wall
+                  657 658 659 ...  % LM_Wall MM_Wall RM_Wall
+                  689 690 691 ...  % BL_Wall BM_Wall BR_Wall
+                  944 945 946 947 976 977 978 979 912 913 914 915 943 942 941]; % food sprites
 
 % defaults so the outputs are always defined, even for non-movement keys
 outputPlayerRow = inputPlayerRow;
@@ -35,6 +44,8 @@ gameState = true;
 targetRow = inputPlayerRow;
 targetCol = inputPlayerCol;
 
+% switch = similar to if statement, based on expected values for a single
+% variable
 switch keyInput
     case 'w'
         targetRow = targetRow - 1;
@@ -53,14 +64,12 @@ switch keyInput
         disp("error - wrong key")
 end
 
-% blocked tiles are the nine wall sprites (TL/TM/TR, LM/MM/RM, BL/BM/BR).
-% inBounds check so the player never indexes outside the matrix
-[numRows, numCols] = size(backgroundMatrix);
-inBounds = (targetRow >= 1) && (targetRow <= numRows) && (targetCol >= 1) && (targetCol <= numCols);
-
-if inBounds && ~ismember(backgroundMatrix(targetRow,targetCol), wallSprites)
+% collision check
+targetSprites = backgroundMatrix(targetRow,targetCol);
+% ismember: function that checks if value(s) is inside an array
+if ~ismember(targetSprites, blockedSprites)
     outputPlayerRow = targetRow;
     outputPlayerCol = targetCol;
 end
-% otherwise the move is blocked and the outputs stay at the old position
+% otherwise the move is blocked and nothing changes
 end
