@@ -30,7 +30,6 @@ workingButtonMatrix = inputBackground;
 spr_leftEndButton = 193;
 spr_rightEndButton = 195;
 spr_midButton = 194;
-spaceOnMatrix = width(workingButtonMatrix);
 % function here that adds the button sprites in the same space as the words
 for i = 1:length(inputButtonWord)
     if i == 1
@@ -46,5 +45,5 @@ for i = 1:length(inputButtonWord)
 end
 % output both matrices
 outputBackground = workingButtonMatrix;
-outputForeground = f_addTextToMatrix(inputButtonWord, inputForeground,spaceOnMatrix - startingRow, startingRow, startingCol, false);
+outputForeground = f_addTextToMatrix(inputButtonWord, inputForeground, spaceOnMatrix, startingRow, startingCol, false);
 end

@@ -81,7 +81,7 @@ restrictionButtonRow = restrictionsRow + 5;
 restrictionButtonCol = howToPlayTextCol + 16;
 restrictionButtonText = 'Restrictions';
 
-[background, foreground] = f_addButtonToMatrix(restrictionButtonText,background,foreground,(length(background) - spaceFromEdge),restrictionButtonRow,restrictionButtonCol);
+[background, foreground] = f_addButtonToMatrix(restrictionButtonText,background,foreground,(width(background) - spaceFromEdge),restrictionButtonRow,restrictionButtonCol);
 
 % Click to close manual text
 

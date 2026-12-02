@@ -155,7 +155,7 @@ inventorySpace = 1;
 % level progress: each game is levelsPerGame random levels in a row
 currentLevel = 1;
 levelsPerGame = 5;
-
+    
 % DEBUG MODE: set to true to print one valid cart for each generated level in the command window (for testing)
 debugMode = false;
 

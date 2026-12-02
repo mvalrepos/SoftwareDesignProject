@@ -67,7 +67,7 @@ if (isempty(inputDiet))
     % If there are no diets generated set text to show that to the player
     dietText = 'I do not have any dietary restrictions.';
 else
-    dietText = convertStringsToChars(strcat(("I am a "), strjoin(inputDiet), ", so please avoid foods not in my diet."));
+    dietText = convertStringsToChars(strcat(("I am "), strjoin(inputDiet), ", so please avoid foods not in my diet."));
 end
 background = f_addTextToMatrix(dietText, background, (length(background) - spaceFromEdge), dietTextRow, dietTextCol, true);
 
