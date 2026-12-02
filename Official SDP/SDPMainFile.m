@@ -119,7 +119,7 @@ playerSprites = [spr_playerUp spr_playerRight spr_playerDown spr_playerLeft];
 % init game scene
 game_scene = simpleGameEngine('updatedretro_pack.png',16,16,5,[75,95,75]);
 
-% large 10 x 20 (could be larger?) array to fit the main game scene (add "bar" at the bottom to contain all the current fruits and button for manual or smth)
+% World matrix is unique and cannot be a basicScene so just instantiate it here.
 world = [TL_Wall TM_Wall TM_Wall TM_Wall TM_Wall TM_Wall TM_Wall TM_Wall TM_Wall TM_Wall TM_Wall TM_Wall TM_Wall TM_Wall TM_Wall TM_Wall TM_Wall TM_Wall TM_Wall TR_Wall;
     LM_Wall spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank RM_Wall;
     LM_Wall spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank RM_Wall;
@@ -136,22 +136,16 @@ world = [TL_Wall TM_Wall TM_Wall TM_Wall TM_Wall TM_Wall TM_Wall TM_Wall TM_Wall
     BL_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BR_Wall;
     ];
 
-% different sized matrix but practically the same as world, meant to be used for display menus when pickup/interact
-menuTemplate = [TL_Wall TM_Wall TM_Wall TM_Wall TM_Wall TM_Wall TM_Wall TM_Wall TM_Wall TM_Wall TM_Wall TM_Wall TM_Wall TM_Wall TM_Wall TM_Wall TM_Wall TM_Wall TM_Wall TR_Wall;
-    LM_Wall spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank RM_Wall;
-    LM_Wall spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank RM_Wall;
-    LM_Wall spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank RM_Wall;
-    LM_Wall spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank RM_Wall;
-    LM_Wall spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank RM_Wall;
-    LM_Wall spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank RM_Wall;
-    LM_Wall spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank RM_Wall;
-    LM_Wall spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank RM_Wall;
-    BL_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BM_Wall BR_Wall;
-    ];
+rowsInMenu = 10;
+colsInMenu = 20;
+
+rowsInManual = 30;
+colsInManual = 50;
+menuTemplate = f_createBasicScene(rowsInMenu,colsInMenu);
 
 game = true;
 titleScene = true;
-scene1 = false;
+gameScene = false;
 currentInventory = [];
 inventorySpace = 1;
 
@@ -175,7 +169,7 @@ while game
         startOfExitButtonRow = 8;
         startOfExitButtonCol = 3;
 
-        titleBackground = f_addWordToMatrix('Meal  Marathoner', titleBackground, length(titleBackground), startOfTitleTextRow, startOfTitleTextCol);
+        titleBackground = f_addWordToMatrix('Meal  Marathoner', titleBackground, length(titleBackground), startOfTitleTextRow, startOfTitleTextCol, false);
         [titleBackground, titleForeground] = f_addButtonToMatrix('Start',titleBackground,titleForeground,length(titleBackground),startOfStartButtonRow,startOfStartButtonCol);
         [titleBackground, titleForeground] = f_addButtonToMatrix('Exit',titleBackground,titleForeground,length(titleBackground),startOfExitButtonRow,startOfExitButtonCol);
         drawScene(game_scene, titleBackground, titleForeground);
@@ -200,7 +194,7 @@ while game
 
                 % change scenes
                 titleScene = false;
-                scene1 = true;
+                gameScene = f_generateManualScreen(rowsInManual,colsInManual);
             else
                 % nothing should happen if you click anywhere else (easter egg potential?)
                 disp("bruh click one of the buttons not here")
@@ -208,7 +202,7 @@ while game
 
         end
 
-    elseif scene1
+    elseif gameScene
         
         % initialize stuff for scene 1
         player_row = 8;
@@ -250,7 +244,9 @@ while game
 
         %create a matrix for the words we want to write into the scene that is sized to the matrix we want to insert it into (-1 for the edges)
         %insert our word into the background at starting at the requested row and column of matrix
-        background1 = f_addWordToMatrix('Press E to Start', background1, length(background1), startingRowForTitleText, startingColForTitleText);
+        % remove!!!
+        % instead, add m: book emoji for manual and something like E to interact and c to submit
+        % background1 = f_addWordToMatrix('Press E to Start', background1, length(background1), startingRowForTitleText, startingColForTitleText, false);
         foreground1 = spr_blank * ones(size(background1));
 
         % create the inventory to be empty initially
@@ -279,7 +275,7 @@ while game
         foreground1(player_row,player_col) = playerSprites(facingDirection);
         drawScene(game_scene, background1, foreground1);
 
-        while scene1 && ~levelComplete
+        while gameScene && ~levelComplete
             key = getKeyboardInput(game_scene);
             old_row = player_row;
             old_col = player_col;
@@ -287,7 +283,7 @@ while game
             row = player_row;
             col = player_col;
 
-            if (key ~= "e" && key ~= "c")
+            if (key ~= "e" && key ~= "c" && key ~= "m")
                 % movement key: try to move the player
                 [row, col, game] = f_playerMovement(key,player_row,player_col,background1);
                 % turn to face the key pressed, even if a wall or shelf blocked the move
@@ -343,14 +339,16 @@ while game
                     % after the last level, go back to the title screen
                     if currentLevel > levelsPerGame
                         disp("You beat every level!")
-                        scene1 = false;
+                        gameScene = false;
                         titleScene = true;
                     end
                 else
                     % print each problem on its own line
                     disp(problems)
                 end
-
+            elseif (key == "m")
+                f_fadeOut(game_scene,background1,foreground1,0.4);
+                gameScene = f_generateManualScreen(rowsInManual,colsInManual);
             else % in case something funky happens for testing purposes
                 disp("dude what")
                 disp(key)
@@ -373,6 +371,4 @@ while game
             drawScene(game_scene, background1, foreground1);
         end
     end
-
-    
 end

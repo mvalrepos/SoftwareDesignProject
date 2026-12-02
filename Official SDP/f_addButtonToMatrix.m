@@ -37,5 +37,5 @@ for i = 1:length(inputButtonWord)
 end
 % output both matrices
 outputBackground = workingButtonMatrix;
-outputForeground = f_addWordToMatrix(inputButtonWord, inputForeground,length(inputForeground), startingRow, startingCol);
+outputForeground = f_addWordToMatrix(inputButtonWord, inputForeground,length(inputForeground), startingRow, startingCol, false);
 end

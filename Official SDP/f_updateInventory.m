@@ -27,7 +27,7 @@ spr_midButton = 194;
 
 cartWordAppended = 'Cart: ';
 
-workingBackgroundMatrix = f_addWordToMatrix(cartWordAppended, workingBackgroundMatrix, length(workingBackgroundMatrix), rowIndex, colIndex);
+workingBackgroundMatrix = f_addWordToMatrix(cartWordAppended, workingBackgroundMatrix, length(workingBackgroundMatrix), rowIndex, colIndex, false);
 
 colIndex = colIndex + length(cartWordAppended);
 

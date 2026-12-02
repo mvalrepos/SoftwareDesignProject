@@ -38,7 +38,7 @@ spriteIdPickedUp = 1;
 % correlate this to the item that the user picks up
 whatItemPickedUp = foodChar;
 % food name as the title
-background = f_addWordToMatrix(whatItemPickedUp, background, length(background), startingRowForTitleText, startingColForTitleText);
+background = f_addWordToMatrix(whatItemPickedUp, background, length(background), startingRowForTitleText, startingColForTitleText, false);
 % food sprite
 background(foodRow,foodCol) = spriteNumOfFood;
 % write each of the food's nutrients on its own row, starting at the first detail row
@@ -46,10 +46,10 @@ for k = 1:numel(nutrientList)
     % convert the string to a char vector, which is what f_addWordToMatrix takes
     nutrientWord = char(nutrientList(k));
     % one row down for each nutrient after the first
-    background = f_addWordToMatrix(nutrientWord, background, length(background), startingRowForDetailText + (k-1), startingColForDetailText);
+    background = f_addWordToMatrix(nutrientWord, background, length(background), startingRowForDetailText + (k-1), startingColForDetailText, false);
 end
 % prompt text
-background = f_addWordToMatrix('Pick Up? {:}', background, length(background), pickupPromptRow, pickupPromptCol);
+background = f_addWordToMatrix('Pick Up? {:}', background, length(background), pickupPromptRow, pickupPromptCol, false);
 foreground = spr_blank * ones(size(background));
 drawScene(detail_scene, background, foreground);
 % keep waiting for clicks until the player clicks the yes or no sprite

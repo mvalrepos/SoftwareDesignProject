@@ -1,4 +1,4 @@
-function [workingMatrix] = f_wordToMatrix(inputString,availableSize)
+function [outputMatrix] = f_wordToMatrix(inputString,availableSize,textFormatted)
 %WORDTOARRAY Summary of this function goes here
 
 %   Detailed explanation goes here
@@ -12,8 +12,7 @@ columnIndex = 1;
 rowIndex = 1;
 % translation of string into array with values matching the sprite identities of whatever letter it is
 translationArray = ones(length(newString));
-% matrix we output
-outputMatrix = [];
+formatLimit = false;
 
 % all the sprites we need
 spr_space = 1;
@@ -47,6 +46,8 @@ spr_colon = 958;
 spr_period = 959;
 spr_yes = 824;
 spr_no = 827;
+spr_leftclick = 510;
+lettersLeft = 0;
 
 % for the entire length of the string
 for i = 1:length(newString)
@@ -114,27 +115,46 @@ for i = 1:length(newString)
             translationArray(1,i) = spr_yes;
         case '}'
             translationArray(1,i) = spr_no;
+        case '<'
+            translationArray(1,i) = spr_leftclick;
         otherwise
             translationArray(1,i) = 1;
     end
+end
 
-    % creates our word matrix based on translation array
-    % if the index of the column is less/equal to the size we have to put it
-    if (columnIndex <= availableSize) 
-        % change working matrix at the selected row and column to be the value of the sprite of the according letter
-        workingMatrix(rowIndex,columnIndex) = translationArray(1,i);
-        % keep going across columns
-        columnIndex = columnIndex + 1;
-        % if the column index is maxxed out, move down a row and reset column index
+for j = 1:length(translationArray)
+    if (columnIndex <= availableSize)
+        if textFormatted
+            formatLimit = false;
+            lettersLeft = 0;
+            endOfWord = 1;
+            for k = (j:length(translationArray))
+                if translationArray(1,k) == 1
+                    break
+                else
+                    lettersLeft(1,endOfWord) = translationArray(1,k);
+                    endOfWord = endOfWord + 1;
+                end
+                if (length(lettersLeft) >= (availableSize - (columnIndex)))
+                    formatLimit = true;
+                    break
+                end
+            end
+        end
+        if formatLimit
+            rowIndex = rowIndex + 1;
+            columnIndex = 1;
+            formatLimit = false;
+        end
         if (columnIndex == availableSize)
             rowIndex = rowIndex + 1;
             columnIndex = 1;
         end
+        workingMatrix(rowIndex,columnIndex) = translationArray(1,j);
+        columnIndex = columnIndex + 1;
     end
-
 end
 
-% change all values in working matrix that are 0 to 1s, because there is no sprite 0
 workingMatrix(workingMatrix == 0) = 1;
 outputMatrix = workingMatrix;
 

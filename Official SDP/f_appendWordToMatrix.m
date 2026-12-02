@@ -17,8 +17,7 @@ rowIndex = startingRow;
 if startingRow < 1 || startingCol < 1 || ...
         startingRow + height(wordMatrix) - 1 > height(workingMatrix) || ...
         startingCol + width(wordMatrix) - 1 > width(workingMatrix)
-    error('f_appendWordToMatrix:outOfBounds', ...
-        'Word does not fit in the scene at the given position.');
+    error('f_appendWordToMatrix:outOfBounds', 'Word does not fit in the scene at the given position.');
 end
 
 % loops for however many rows we have
@@ -31,6 +30,7 @@ for i = 1:height(wordMatrix)
         % move over to the next column
         columnIndex = columnIndex + 1;
     end
+    
     % when we've gone all the way through the first row of the word, go to the next and restart from starting column
     rowIndex = rowIndex + 1;
     columnIndex = startingCol;

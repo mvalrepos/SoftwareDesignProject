@@ -23,7 +23,6 @@ baseCartLimit = 3;
 % every diet a level can use (must match the tags in foodData)
 allDiets = ["vegan" "vegetarian" "pescatarian" "halal" "kosher" "glutenfree" "dairyfree"];
 
-
 % start with every food allowed
 eligible = 1:numel(foodData);
 chanceDiet = 0.5;
@@ -62,6 +61,9 @@ covered = unique([foodData(solution).nutrients]);
 
 % ask for 3 of those nutrients specific nutrients, so the level is always beatable
 
+%random bug, sometimes when starting the game, a crash occurs and error states
+% Error using randperm
+% K must be less than or equal to N.
 needs = covered(randperm(numel(covered),3));
 
 % customer struct for easy access to level request and solution

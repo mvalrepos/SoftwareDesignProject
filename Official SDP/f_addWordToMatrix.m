@@ -1,4 +1,4 @@
-function [outputMatrix] = f_addWordToMatrix(inputWord,inputMatrix,spaceOnMatrix,startingRow,startingCol)
+function [outputMatrix] = f_addWordToMatrix(inputWord,inputMatrix,spaceOnMatrix,startingRow,startingCol,isTextFormatted)
 %F_ADDWORDTOMATRIX Summary of this function goes here
 
 % inputWord = character matrix of word you want to insert into matrix
@@ -9,6 +9,6 @@ function [outputMatrix] = f_addWordToMatrix(inputWord,inputMatrix,spaceOnMatrix,
 
 %   Detailed explanation goes here
 % Just a concatenation of f_wordToMatrix and f_appendWordToMatrix to reduce the lines in the script
-titleTextMatrix = f_wordToMatrix(inputWord, spaceOnMatrix - (startingCol - 1));
+titleTextMatrix = f_wordToMatrix(inputWord, spaceOnMatrix - (startingCol - 1), isTextFormatted);
 outputMatrix = f_appendWordToMatrix(inputMatrix, titleTextMatrix, startingRow, startingCol);
 end
