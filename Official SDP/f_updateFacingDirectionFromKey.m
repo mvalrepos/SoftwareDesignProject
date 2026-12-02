@@ -18,7 +18,7 @@ function [facingDirection] = f_updateFacingDirectionFromKey(currentFacing,key)
 
 %   Directions: 1 = up, 2 = right, 3 = down, 4 = left
 
-% start with the old direction so unrelated keys (like 'e') don't change it
+% In case 
 facingDirection = currentFacing;
 
 % turn to match the movement key that was pressed

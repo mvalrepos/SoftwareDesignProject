@@ -13,7 +13,10 @@ function [targetRow,targetCol] = f_getFacingTile(playerRow,playerCol,facingDirec
 %     targetCol       - column of the tile in front of the player
 
 % how far to shift [row col] for each direction, in the order up, right, down, left
-offsets = [-1 0; 0 1; 1 0; 0 -1];
+offsets = [-1 0; ...
+           0 1; ...
+           1 0; ...
+           0 -1];
 
 % pick the offset for the current direction and apply it to the player's position
 targetRow = playerRow + offsets(facingDirection,1);
