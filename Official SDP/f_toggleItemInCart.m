@@ -2,9 +2,12 @@ function [cart] = f_toggleItemInCart(cart,foodID)
 % % % % % % % % % % % 
 % Author: Gabe Wensinger
 % Course: ENGR 1181.01 - 4721
-% About this Function: Add a food item to the cart, or remove it if already there.
+% About this Function: Add a food item to the cart, or don't if already
+% there
 %
-%   Function Call
+% !!! NEED TO ADD REMOVING ITEM FUNCTIONALITY !!!
+% 
+% Function Call
 %   Inputs:
 %     cart - cart struct with fields items (vector of food IDs)
 %     foodID - the ID number of the food item that was picked up
@@ -12,7 +15,8 @@ function [cart] = f_toggleItemInCart(cart,foodID)
 %   Outputs:
 %     cart - cart with the item added or removed
 %
-%   Text and Figure Displays: This function does not display any text or figures, it only alters internal values.
+%   Text and Figure Displays: This function does not display any text or
+%   figures.
 %   
 % % % % % % % % % % %
 

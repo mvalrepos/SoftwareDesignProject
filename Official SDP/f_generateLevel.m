@@ -15,7 +15,6 @@ function [customer] = f_generateLevel(foodData)
 %                  avoid        - string array of nutrients the cart must not contain (may be empty)
 %                  diets        - string array of diets every item must follow (may be empty)
 %                  maxCartItems - how many items the player can carry
-%                  solution     - food IDs of one valid cart (for testing)
 
 % cart limit with no unique rules (each unique rule will add 1)
 baseCartLimit = 3;
@@ -25,27 +24,33 @@ allDiets = ["vegan" "vegetarian" "pescatarian" "halal" "kosher" "glutenfree" "da
 
 % start with every food allowed
 eligible = 1:numel(foodData);
-chanceDiet = 0.5;
 
-% roll for a diet rule
-diet = strings(0);
-if rand < chanceDiet
-    % pick a random diet
-    diet = allDiets(randi(numel(allDiets)));
-    % keep only the foods that have that diet tag
-    eligible = eligible(arrayfun(@(k) any(foodData(k).diets == diet),eligible));
+% roll chances
+chanceDiet = 0.5;
+chanceAvoid = 0.5;
+
+avoidable = ["sugar" "fat" "carbs"];
+
+if rand < chanceDiet % rand generates random value between 0 and 1
+    % select random diet
+    diet = allDiets(randi(numel(allDiets))); % randi: random value between 1 and input
+    hasDiet = false(1, numel(foodData)); % setup list assuming false
+    
+    for k = 1:numel(foodData) % "for each food"
+        hasDiet(k) = ismember(diet, foodData(k).diets); % is this food allowed for the diet
+    end
+    eligible = eligible(hasDiet(eligible)); % update eligible foods list
 end
 
-% possible nutrient to avoid (fat, sugar,  carbs)
-avoidable = ["sugar" "fat" "carbs"];
-chanceAvoid = 0.4;
-
-avoid = strings(0);
-if rand < chanceAvoid % rand always returns a number between 0 and 1
-    % pick a random nutrient to avoid
-    avoid = avoidable(randi(numel(avoidable)));
-    % drop every food that contains that nutrient in this temp list
-    eligible = eligible(arrayfun(@(k) ~any(foodData(k).nutrients == avoid),eligible));
+if rand < chanceAvoid % rand generates random value between 0 and 1
+    % select random nutrient to avoid
+    avoid = avoidable(randi(3)); % randi: random value between 1 and input
+    hasAvoid = false(1, numel(foodData)); % setup list assuming false
+    
+    for k = 1:numel(foodData)
+        hasAvoid(k) = ismember(avoid, foodData(k).nutrients); % do any of the nutrients in this food exist in the avoid list
+    end
+    eligible = eligible(~hasAvoid(eligible));
 end
 
 % cart limit: 3 with no unique rules, +1 for each unique rule
@@ -60,12 +65,10 @@ solution = eligible(randperm(numel(eligible),solutionSize));
 covered = unique([foodData(solution).nutrients]);
 
 % ask for 3 of those nutrients specific nutrients, so the level is always beatable
-
-% random bug, sometimes when starting the game, a crash occurs and error states
-% Error using randperm
-% K must be less than or equal to N.
-needs = covered(randperm(numel(covered),3));
+% randperm: random elements that don't repeat
+numNeeds = min(3,numel(covered));
+needs = covered(randperm(numel(covered),numNeeds));
 
 % customer struct for easy access to level request and solution
-customer = struct('needs',needs,'avoid',avoid,'diets',diet,'maxCartItems',maxCartItems,'solution',solution);
+customer = struct('needs',needs,'avoid',avoid,'diets',diet,'maxCartItems',maxCartItems);
 end

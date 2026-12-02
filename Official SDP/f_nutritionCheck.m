@@ -1,43 +1,55 @@
 function [passed,problems,covered] = f_nutritionCheck(cart,customer,foodData)
-% Gabe
-% F_NUTRITIONCHECK Check whether the cart meets a customer's needs and diet rules.
+% % % % % % % % % % %
+% Author: Gabe Wensinger
+% Course: ENGR 1181.01 - 4721
+% About this Function: Check whether the cart meets a customer's needs and
+%   diet rules.
 %
+%   Function Call
 %   Inputs:
-%     cart:     cart struct with fields items (vector of food IDs) and totalCost
-%     customer: struct with three string arrays:
-%                  customer.needs = nutrients the cart must cover (e.g. ["protein" "fiber"])
-%                  customer.avoid = nutrients the cart must NOT contain (e.g. "sugar")
-%                  customer.diets = diets every cart item must be compatible with (e.g. "vegan")
-%     foodData - struct array of food info, indexed by foodID
-%                (needs .name, .nutrients, and .diets)
+%     cart - struct with the field items, a vector of the food IDs currently
+%              in the cart
+%     customer - struct with three string arrays:
+%                  needs - nutrients the cart must cover (e.g. ["protein" "fiber"])
+%                  avoid - nutrients the cart must NOT contain (e.g. "sugar")
+%                  diets - diets every cart item must be compatible with (e.g. "vegan")
+%     foodData - struct array of food info, indexed by food ID (uses the
+%              fields name, nutrients, and diets)
 %
 %   Outputs:
-%     passed   - true if every need is covered and no rule is broken
-%     problems - string array, one entry per problem (empty if passed)
-%     covered  - string array of every nutrient the cart currently provides
+%     passed - true if every need is covered and no rule is broken
+%     problems - string array with one entry per problem (empty if passed)
+%     covered - string array of every nutrient the cart currently provides
+%
+%   Text and Figure Displays: This function does not create any figures or
+%   display any text. The calling script prints the problems.
+%
+% % % % % % % % % % %
 
 % collect the nutrient tags from every food in the cart
 covered = strings(0);
 for i = 1:numel(cart.items)
+    % cannot do covered(end+1) because each food has multiple nutrient
+    % elements.
     covered = [covered, foodData(cart.items(i)).nutrients];
 end
-% remove duplicates so each nutrient is listed once
+
+% unique only takes each unique element once (also sorts by abc - shouldn't matter)
 covered = unique(covered);
 
-% start with no problems
 problems = strings(0);
 
 % every nutrient the customer needs must show up in the cart
 for i = 1:numel(customer.needs)
     if ~any(covered == customer.needs(i))
-        problems(end+1) = "Needs " + customer.needs(i);
+        problems(end+1) = "I still need " + customer.needs(i);
     end
 end
 
 % no nutrient the customer wants to avoid can show up in the cart
 for i = 1:numel(customer.avoid)
     if any(covered == customer.avoid(i))
-        problems(end+1) = "Cannot have " + customer.avoid(i);
+        problems(end+1) = "I want to avoid " + customer.avoid(i);
     end
 end
 
@@ -51,5 +63,5 @@ for i = 1:numel(cart.items)
 end
 
 % the customer is satisfied only if nothing was flagged
-passed = isempty(problems);
+passed = numel(problems) == 0;
 end
