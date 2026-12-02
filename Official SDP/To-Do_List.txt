@@ -1,7 +1,7 @@
 Todo List
 
 Marcy:
-    draw sprites for shelves
+    draw sprites for shelves - I listed this in scope section as a potential skip ~Gabe
     redraw the sprites for looking different ways
     create manual screen that includes
 	    % how to play the game
@@ -10,6 +10,8 @@ Marcy:
     add function headers to all functions
     optional - redraw the main game window so it looks better
     optional - exit button functionality (?) 
-    create parameters function 
+     
 
 Gabe: 
+create parameters function - Done
+add collision to foods - Done
