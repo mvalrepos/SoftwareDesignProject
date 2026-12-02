@@ -31,6 +31,9 @@ chanceAvoid = 0.5;
 
 avoidable = ["sugar" "fat" "carbs"];
 
+diet = strings(0);
+avoid = strings(0);
+
 if rand < chanceDiet % rand generates random value between 0 and 1
     % select random diet
     diet = allDiets(randi(numel(allDiets))); % randi: random value between 1 and input
