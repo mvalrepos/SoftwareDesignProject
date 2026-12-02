@@ -7,16 +7,18 @@ Both:
         (may need to update the f_updateInventory to reflect the change visually or rework to clear the inventory as a whole to make it easier)
     Another button to maybe re-display the current parameters incase the player forgets?
         (would have to add it to the manual as well)
-    OPTION - restrictions screen that details what each restriction means
+    OPTIONAL - restrictions screen that details what each restriction means
         (mostly for diets & their terms)
+    Show current level somewhere? Most likely in main game screen.
+    Have a brief success/try again window pop up when submitting a cart depending on success or fail?
 
 Marcy:
     optional - draw sprites for shelves
     redraw the sprites for looking different ways
-    add function headers to all functions
     optional - redraw the main game window so it looks better
     optional - exit button functionality (?) 
+    redraw the sprites for wordToMatrix for things like commas and hyphens
 
 Gabe: 
-create parameters function - Done
-add collision to foods - Done
+    create parameters function - Done
+    add collision to foods - Done

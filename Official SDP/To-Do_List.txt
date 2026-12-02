@@ -1,7 +1,6 @@
 Todo List
 
 Both:
-
     A mechanism to clear the inventory/remove a food item in the inventory after it is picked up
         (i believe toggleItemInCart is meant to do this but in small amount of testing i havent gotten it to work)
         (may need to update the f_updateInventory to reflect the change visually or rework to clear the inventory as a whole to make it easier)
@@ -20,5 +19,4 @@ Marcy:
     redraw the sprites for wordToMatrix for things like commas and hyphens
 
 Gabe: 
-create parameters function - Done
-add collision to foods - Done
+    bug on line 64 of f_generateLevel where game will crash on startup
