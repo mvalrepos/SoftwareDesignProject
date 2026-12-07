@@ -9,8 +9,11 @@ To-Do List
     redraw the sprites for looking different ways
     redraw the sprites for wordToMatrix for things like commas and hyphens
     change checkout counter sprite to make more sense and indicate that you have to be at the counter to checkout with C
+    add another screen when checking out that displays what is missing if your cart does not fulfill
+    bug where customer.needs is not a string so the display doesnt work
 
     optional - draw sprites for shelves
     optional - redraw the main game window so it looks better
     OPTIONAL - restrictions screen that details what each restriction means
         (mostly for diets & their terms)
+    optional - update manual to emphasize buttons
