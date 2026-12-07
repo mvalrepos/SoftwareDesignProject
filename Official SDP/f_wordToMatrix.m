@@ -1,4 +1,4 @@
-function [outputMatrix] = f_wordToMatrix(inputString,availableSize,textFormatted)
+function [outputMatrix] = f_wordToMatrix(inputString, availableSize, textFormatted)
 % % % % % % % % % % % 
 % Author: Marceline Valdez
 % Course: ENGR 1181.01 - 4721
