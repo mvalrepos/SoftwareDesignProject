@@ -1,6 +1,7 @@
 clc
 clear
 close all
+%rng("shuffle");
 
 % all initial passing in of sprites
 spr_blank = 1;
@@ -222,16 +223,17 @@ while game
         % becomes true when the player passes checkout
         levelComplete = false;
 
-        % show the customer's request in the command window for now
-        disp("---------- LEVEL " + currentLevel + " of " + levelsPerGame + " ----------")
-        disp("Needs:      " + strjoin(customer.needs," + "))
-        if ~isempty(customer.avoid)
-            disp("Avoid:      " + strjoin(customer.avoid,", "))
-        end
-        if ~isempty(customer.diets)
+        % OLD COMMAND WINDOW INSTRUCTIONS
+
+        %disp("---------- LEVEL " + currentLevel + " of " + levelsPerGame + " ----------")
+        %disp("Needs:      " + strjoin(customer.needs," + "))
+        %if ~isempty(customer.avoid)
+        %    disp("Avoid:      " + strjoin(customer.avoid,", "))
+        %end
+        %if ~isempty(customer.diets)
             disp("Diet:       " + strjoin(customer.diets,", "))
-        end
-        disp("Cart limit: " + maxCartItems + " items")
+        %end
+        %disp("Cart limit: " + maxCartItems + " items")
 
         randomNames = ["Michael", "Thomas", "Franklin", "Peter", "Mike", "John", "Alex", "Josie", "Martha", "Edna", "Harrison", "Yasmin", "Riley", "Tessa", "Dr Herak", "Jason", "RJ"];
         randomNameString = randomNames(randi(length(randomNames)));
