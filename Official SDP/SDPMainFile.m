@@ -358,6 +358,7 @@ while game
                     % after the last level, go back to the title screen
                     if currentLevel > levelsPerGame
                         disp("You beat every level!")
+                        f_generateEndingScene(f_createBasicScene(5,14));
                         gameScene = false;
                         titleScene = true;
                     end
