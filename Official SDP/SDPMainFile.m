@@ -379,6 +379,7 @@ while game
                     currentInventory = [];
                     inventorySpace = 1;
                     [background1, foreground1] = f_updateInventory(spr_blank, maxCartItems, background1, foreground1, startingRowForInventory, startingColForInventory, inventorySpace, true);
+                    isInventoryCleared = false;
                 end
             else % in case something funky happens for testing purposes
                 disp("dude what")
