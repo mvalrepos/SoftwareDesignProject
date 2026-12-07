@@ -1,7 +1,7 @@
 clc
 clear
 close all
-%rng("shuffle");
+rng("shuffle");
 
 % all initial passing in of sprites
 spr_blank = 1;
