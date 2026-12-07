@@ -1,17 +1,8 @@
 To-Do List
 
-    A mechanism to clear the inventory/remove a food item in the inventory after it is picked up (R button)
-        (i believe toggleItemInCart is meant to do this but in small amount of testing i havent gotten it to work)
-        (may need to update the f_updateInventory to reflect the change visually or rework to clear the inventory as a whole to make it easier)
-    Have a brief success/try again window pop up when submitting a cart depending on success or fail?
-    end game screen before it returns to the title
-    add text in main game window to show that the manual can be opened at any time
-    redraw the sprites for looking different ways
-    redraw the sprites for wordToMatrix for things like commas and hyphens
-    change checkout counter sprite to make more sense and indicate that you have to be at the counter to checkout with C
-    add another screen when checking out that displays what is missing if your cart does not fulfill
     bug where customer.needs is not a string so the display doesnt work
-
+    
+    optional - end game screen before it returns to the title
     optional - draw sprites for shelves
     optional - redraw the main game window so it looks better
     OPTIONAL - restrictions screen that details what each restriction means

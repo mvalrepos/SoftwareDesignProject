@@ -72,15 +72,16 @@ spr_6 = 954;
 spr_7 = 955;
 spr_8 = 956;
 spr_9 = 957;
-spr_hyphen = 1011; % change the symbol before N to be a hyphen
+spr_hyphen = 1011; 
 spr_questionMark = 822;
 spr_colon = 958;
 spr_period = 959;
-spr_comma = 960; % change percent symbol to comma in sprite sheet
+spr_comma = 960; 
 spr_yes = 824;
 spr_no = 827;
 spr_leftclick = 510;
 spr_exclamationPoint = 820;
+spr_controls = 512;
 
 % for the entire length of the string
 for i = 1:length(newString)
@@ -178,6 +179,8 @@ for i = 1:length(newString)
             translationArray(1,i) = spr_9;
         case '-'
             translationArray(1,i) = spr_hyphen;
+        case '^'
+            translationArray(1,i) = spr_controls;
         % case '~'
             % this is the only unique case in which if the character is a ~, randomly output from a selection of sprites
             % translationArray(1,i) = randomCharacterSprites(randi(amountOfRandomCharacterSprites));

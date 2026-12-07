@@ -89,6 +89,7 @@ spr_fade3 = 888;
 spr_leftEndButton = 193;
 spr_rightEndButton = 195;
 spr_midButton = 194;
+spr_counter = 129;
 
 % food database, indexed by food ID (the ID is the number in parentheses)
 % nutrients = the 1-3 nutritional impacts the food has
@@ -124,8 +125,8 @@ game_scene = simpleGameEngine('updatedretro_pack.png',16,16,5,[75,95,75]);
 world = [TL_Wall TM_Wall TM_Wall TM_Wall TM_Wall TM_Wall TM_Wall TM_Wall TM_Wall TM_Wall TM_Wall TM_Wall TM_Wall TM_Wall TM_Wall TM_Wall TM_Wall TM_Wall TM_Wall TR_Wall;
     LM_Wall spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank RM_Wall;
     LM_Wall spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank RM_Wall;
-    LM_Wall spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_goal RM_Wall;
-    LM_Wall spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank RM_Wall;
+    LM_Wall spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_counter RM_Wall;
+    LM_Wall spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_fade1 RM_Wall;
     LM_Wall spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank RM_Wall;
     LM_Wall spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank RM_Wall;
     LM_Wall spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank spr_blank RM_Wall;
@@ -282,6 +283,12 @@ while game
         levelTextCol = 2;
         levelText = convertStringsToChars(strcat(("Level: "), int2str(currentLevel)));
         background1 = f_addTextToMatrix(levelText, background1,width(background1),levelTextRow,levelTextCol,false);
+
+
+        manualButtonRow = 12;
+        manualButtonCol = 16;
+        manualButtonText = 'M: ^';
+        background1 = f_addTextToMatrix(manualButtonText,background1,width(background1),manualButtonRow,manualButtonCol,false);
         drawScene(game_scene, background1, foreground1);
 
         while gameScene && ~levelComplete
@@ -292,7 +299,7 @@ while game
             row = player_row;
             col = player_col;
 
-            if (key ~= "e" && key ~= "c" && key ~= "m" && key ~= "x")
+            if (key ~= "e" && key ~= "c" && key ~= "m" && key ~= "x" && key ~= "r")
                 % movement key: try to move the player
                 [row, col, game] = f_playerMovement(key,player_row,player_col,background1);
                 % turn to face the key pressed, even if a wall or shelf blocked the move
@@ -342,6 +349,7 @@ while game
                 if passed
                     % customer is happy, so finish this level
                     disp("Order accepted!")
+                    f_generateBetweenLevelScene(f_createBasicScene(7,20),passed)
                     levelComplete = true;
                     currentLevel = currentLevel + 1;
                     [background1, foreground1] = f_updateInventory(spr_blank, maxCartItems, background1, foreground1, startingRowForInventory, startingColForInventory, inventorySpace, true);
@@ -353,6 +361,7 @@ while game
                     end
                 else
                     % print each problem on its own line
+                    f_generateBetweenLevelScene(f_createBasicScene(7,20),passed)
                     disp(problems)
                 end
             elseif (key == "m")
@@ -361,6 +370,13 @@ while game
             elseif (key == "x")
                 f_fadeOut(game_scene,background1,foreground1,0.4);
                 gameScene = f_generateParameterScreen(paramAmountOfRows, paramAmountOfCols, customer.needs, customer.avoid, customer.diets, maxCartItems,randomNameString,randomCustomerSprite);
+            elseif (key == "r")
+                [gameScene, isInventoryCleared] = f_generateClearInventoryScreen((f_createBasicScene(10,27)));
+                if (isInventoryCleared)
+                    currentInventory = [];
+                    inventorySpace = 1;
+                    [background1, foreground1] = f_updateInventory(spr_blank, maxCartItems, background1, foreground1, startingRowForInventory, startingColForInventory, inventorySpace, true);
+                end
             else % in case something funky happens for testing purposes
                 disp("dude what")
                 disp(key)

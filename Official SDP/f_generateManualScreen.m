@@ -44,22 +44,25 @@ background = f_addTextToMatrix(howToPlayText, background, (length(background) - 
 foreground = spr_blank * ones(size(background));
 
 % Button Description Texts - indexed in relation to how to play text
-eButtonDescriptionRow = 11;
-eButtonDescriptionCol = howToPlayTextCol;
-cButtonDescriptionRow = eButtonDescriptionRow + 2;
-cButtonDescriptionCol = howToPlayTextCol;
-movementDescriptionRow = eButtonDescriptionRow + 4;
+movementDescriptionRow = 11;
 movementDescriptionCol = howToPlayTextCol;
-mButtonDescriptionRow = eButtonDescriptionRow + 6;
+cButtonDescriptionRow = movementDescriptionRow + 2;
+cButtonDescriptionCol = howToPlayTextCol;
+eButtonDescriptionRow = movementDescriptionRow + 4;
+eButtonDescriptionCol = howToPlayTextCol;
+mButtonDescriptionRow = movementDescriptionRow + 6;
 mButtonDescriptionCol = howToPlayTextCol;
-xButtonDescriptionRow = eButtonDescriptionRow + 8;
+xButtonDescriptionRow = movementDescriptionRow + 8;
 xButtonDescriptionCol = howToPlayTextCol;
+fButtonDescriptionRow = movementDescriptionRow + 10;
+fButtonDescriptionCol = howToPlayTextCol;
 
 eButtonDescriptionText = 'Press E when facing a food to interact';
-cButtonDescriptionText = 'Press C to submit your cart';
+cButtonDescriptionText = 'Press C to submit your cart at the counter';
 wasdMovementDescription = 'Press WASD or Arrow Keys to move around';
 mButtonDescriptionText = 'Press M to view the manual at any time';
-xButtonDescriptionText = 'Press X to view the customer order at any time';
+xButtonDescriptionText = 'Press X to view the customer order';
+fButtonDescriptionText = 'Press R to clear the inventory';
 
 background = f_addTextToMatrix(eButtonDescriptionText, background, (length(background) - spaceFromEdge), eButtonDescriptionRow, eButtonDescriptionCol, false);
 
@@ -69,24 +72,26 @@ background = f_addTextToMatrix(wasdMovementDescription, background, (length(back
 
 background = f_addTextToMatrix(mButtonDescriptionText, background, (length(background) - spaceFromEdge), mButtonDescriptionRow, mButtonDescriptionCol, false);
 
-background = f_addTextToMatrix(xButtonDescriptionText, background, (length(background) - spaceFromEdge), xButtonDescriptionRow, xButtonDescriptionCol, true);
+background = f_addTextToMatrix(xButtonDescriptionText, background, (length(background) - spaceFromEdge), xButtonDescriptionRow, xButtonDescriptionCol, false);
 
-% Restrictions Text
+background = f_addTextToMatrix(fButtonDescriptionText, background, (length(background) - spaceFromEdge), fButtonDescriptionRow, fButtonDescriptionCol, false);
 
-restrictionsRow = xButtonDescriptionRow + 3;
-restrictionsCol = howToPlayTextCol;
-
-restrictionsText = 'Click the button below to view the possible restrictions';
-
-background = f_addTextToMatrix(restrictionsText, background, (length(background) - spaceFromEdge), restrictionsRow, restrictionsCol, true);
-
-% Restrictions Button
-
-restrictionButtonRow = restrictionsRow + 5;
-restrictionButtonCol = howToPlayTextCol + 16;
-restrictionButtonText = 'Restrictions';
-
-[background, foreground] = f_addButtonToMatrix(restrictionButtonText,background,foreground,(width(background) - spaceFromEdge),restrictionButtonRow,restrictionButtonCol);
+% % Restrictions Text
+% 
+% restrictionsRow = xButtonDescriptionRow + 3;
+% restrictionsCol = howToPlayTextCol;
+% 
+% restrictionsText = 'Click the button below to view the possible restrictions';
+% 
+% background = f_addTextToMatrix(restrictionsText, background, (length(background) - spaceFromEdge), restrictionsRow, restrictionsCol, true);
+% 
+% % Restrictions Button
+% 
+% restrictionButtonRow = restrictionsRow + 5;
+% restrictionButtonCol = howToPlayTextCol + 16;
+% restrictionButtonText = 'Restrictions';
+% 
+% [background, foreground] = f_addButtonToMatrix(restrictionButtonText,background,foreground,(width(background) - spaceFromEdge),restrictionButtonRow,restrictionButtonCol);
 
 % Click to close manual text
 
@@ -100,16 +105,18 @@ drawScene(manual_scene, background, foreground);
 
 % Wait for the player to click to go to the previous/next screen
 while ~screenClosed
+    % rowClicked = 1;
+    % colClicked = 1;
     [rowClicked, colClicked] = getMouseInput(manual_scene);
 
-    if (background(rowClicked,colClicked) == spr_rightEndButton) || (background(rowClicked,colClicked) == spr_midButton) || (background(rowClicked,colClicked) == spr_leftEndButton)
-        % if restrictions button were clicked, open a new scene that contains details about restrictions
-    else
+    % if (background(rowClicked,colClicked) == spr_rightEndButton) || (background(rowClicked,colClicked) == spr_midButton) || (background(rowClicked,colClicked) == spr_leftEndButton)
+    %     % if restrictions button were clicked, open a new scene that contains details about restrictions
+    % else
         % screen fade out
         f_fadeOut(manual_scene, background, foreground, 0.4);
         %closes the current window
         screenClosed = true;
         close(manual_scene.my_figure);
-    end
+    % end
 end
 end
