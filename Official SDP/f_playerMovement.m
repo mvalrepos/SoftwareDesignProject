@@ -56,6 +56,14 @@ switch keyInput
         targetRow = targetRow + 1;
     case 'd'
         targetCol = targetCol + 1;
+    case 'uparrow'
+        targetRow = targetRow - 1;
+    case 'leftarrow'
+        targetCol = targetCol - 1;
+    case 'downarrow'
+        targetRow = targetRow + 1;
+    case 'rightarrow'
+        targetCol = targetCol + 1;
     case 'escape'
         % return early: the position outputs keep their unchanged defaults
         close all
