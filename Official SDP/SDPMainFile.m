@@ -154,7 +154,7 @@ inventorySpace = 0;
 
 % level progress: each game is levelsPerGame levels in a row
 currentLevel = 1;
-levelsPerGame = 5;
+levelsPerGame = 3;
 
 while game
     if titleScene
